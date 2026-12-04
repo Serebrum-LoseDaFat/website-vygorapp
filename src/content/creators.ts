@@ -29,8 +29,12 @@ export const creatorsIntro = {
   title: "Your dietitian, trainer and coach — without the appointments.",
   accent: "without the appointments.",
   lead:
-    "Vygor is a weight management super app: six tools working from the same plan, and the AI Macro Tracker and Contests are free to use. Partner with us and get the angles, the rules and the code you need to make content that actually converts.",
+    "Vygor is a weight management super app: six tools working from the same plan, and the AI Macro Tracker and Contests are free to use. Partner with us and get the angles, the rules and the code you need to make content that actually converts. Start with a paid trial, then earn $900 a month as a long-term partner.",
   price: "Free to download. Premium is $79.99 a year.",
+  /** Shown under the Apply button. */
+  applyHint: "Include your TikTok handle and a link to one or two of your best talking-head videos.",
+  /** Pre-filled body of the application email (carried into Gmail, Outlook and the mail app). */
+  applyBody: "TikTok handle:\nLink to your best talking-head video(s):\nAnything else we should know:\n",
 };
 
 /**
@@ -44,29 +48,40 @@ export const creatorsIntro = {
 export const creatorBenefits = {
   kicker: "What you get",
   title: "How it works and what you earn.",
-  lead: "",
+  lead: "We're looking for long-term partners. Every partnership starts with a short paid trial, so we both know it's a fit before the monthly role.",
   items: [
     {
-      title: "Phase 1, test: $100",
-      body: "10 videos at $10 each, posted over about 2 weeks.",
+      title: "Phase 1, paid trial: $100",
+      body: "10 videos at $10 each, posted on your own TikTok over about 2 weeks. You keep the pay even if it's not a fit.",
     },
     {
-      title: "Phase 2, monthly: $900 a month",
-      body: "If Phase 1 works: 30 videos a month at $30 each.",
-    },
-    {
-      title: "10% commission: $8.00 per subscriber",
+      title: "Phase 2, monthly partner: $900 a month",
       body:
-        "On every new subscriber who uses your code: 10% of their first $79.99 payment. Vygor has a 1-week free trial, so a subscriber counts once they stay past the trial and their first payment goes through. Paid monthly, 30 days after that payment. Refunded or cancelled subscriptions don't count.",
+        "If the trial goes well: 30 videos a month at $30 each, posted on a TikTok or Instagram account dedicated to Vygor. We set the account up and send you the login. The account stays with Vygor. Posting on your own account as well is optional.",
+    },
+    {
+      title: "10% commission: $7.19 per subscriber",
+      body:
+        "Your followers get 10% off Premium with your code, so their first year costs $71.99 instead of $79.99. You earn 10% of that, $7.19 per subscriber. Vygor has a 1-week free trial, so a subscriber counts once they stay past the trial and their first payment clears. Paid monthly, once per subscriber. Refunded or cancelled subscriptions don't count.",
     },
     {
       title: "Free Vygor Premium",
       body:
-        "A full year of Premium (worth $79.99) as our gift to you. Use it day to day, get to know every feature, and talk about the app from real experience.",
+        "Premium free for as long as you work with us (worth $79.99 a year). Use it day to day, get to know every feature, and talk about the app from real experience.",
     },
   ],
   /** Optional fifth card. Leave null unless a new term is agreed. */
   commercial: null as { title: string; body: string } | null,
+  /** Who should apply. Rendered as a checklist under the four cards. */
+  fit: {
+    title: "You're a fit if you",
+    items: [
+      "Talk naturally to camera, like you're FaceTiming a friend",
+      "Have at least one talking-head video with 1,000+ views",
+      "Make food, fitness, meal prep, wellness or busy-parent content",
+      "Have an iPhone and live in the US (our audience is US-based)",
+    ],
+  },
 };
 
 /**
@@ -158,14 +173,14 @@ export const creatorPractices = [
       "Say exactly what to do next — download, try it, tap the link. An implied call to action is a missed one.",
   },
   {
-    title: "Thirty to sixty seconds",
+    title: "15 to 30 seconds, talking to camera",
     body:
-      "That suits most content. A pure hook video can run fifteen to twenty seconds; a walkthrough can reach ninety if every second earns its place.",
+      "Talk straight to the camera in a vertical video of 15 to 30 seconds. That's long enough for a hook, one quick demo of the app and a clear action, and short enough that people watch to the end.",
   },
   {
-    title: "Two to four posts a week",
+    title: "How often to post",
     body:
-      "Spaced at least a day apart. A steady cadence outperforms a burst followed by silence — consistency compounds.",
+      "Trial: 10 videos over about 2 weeks. Pick the days and times that work best for your audience and your TikTok. Monthly: 30 videos a month, about one a day.",
   },
   {
     title: "Sound like yourself",
@@ -183,11 +198,12 @@ export const creatorCompliance = {
   lead:
     "Vygor is a wellness app, not a medical product and not a medical device. It does not diagnose, treat or manage any condition, and no post may suggest otherwise.",
   approval:
-    "Every post is reviewed before it goes live. Send your draft caption, your video or script, and your promo code, and expect a reply within two working days.",
+    "During the trial, every post is reviewed before it goes live. Send your draft caption, your video or script, and your offer code, and expect a reply within two working days. Your videos may be reposted on Vygor's channels and boosted as ads.",
   required: [
-    "#ad, #sponsored, or a paid partnership label on every post",
-    "Written approval on the content and the caption before publishing",
-    "Your own promo code and tracking link in every post",
+    "#ad and #vygorapp on every post",
+    "A real person on camera: no AI avatars or AI voices",
+    "During the trial: written approval on the video and caption before publishing",
+    "Your own offer code and tracking link in every post",
     "An honest, first-person account of using the app",
   ],
   prohibited: [
@@ -403,6 +419,62 @@ export const creatorSegments = [
       "Overstate what it does — this audience will notice",
     ],
   },
+  {
+    id: "meal-prep",
+    name: "Meal prep",
+    summary:
+      "The AI Dietitian plans the week's meals around their macros, AI Recipes fills in what to cook, and the free AI Macro Tracker logs each meal from a photo.",
+    hooks: [
+      "I let an AI plan my meal prep this week. Here's what it gave me.",
+      "A week of lunches, one hour, every macro counted.",
+      "I photographed my meal prep and it got the macros right.",
+      "Meal prep for people who hate meal prep.",
+    ],
+    formats: [
+      "A Sunday prep session from start to finish",
+      "One AI plan turned into a week of boxes",
+      "Photo-logging each box with the free Macro Tracker",
+      "What I'd prep for a busy week",
+    ],
+    dos: [
+      "Show the plan being made, then the cooking",
+      "Show the free Macro Tracker reading a photo",
+      "Treat macros as information, not rules",
+    ],
+    donts: [
+      "Promise weight loss from a meal plan",
+      "Call foods 'clean' or 'bad'",
+      "Make medical claims about any diet",
+    ],
+  },
+  {
+    id: "busy-parents",
+    name: "Busy parents",
+    summary:
+      "For parents with no spare hour: meal plans, recipes and workouts that fit around school runs and bedtimes, plus free Contests the whole family can join.",
+    hooks: [
+      "I don't have time to plan meals, so I let AI do it.",
+      "The 20-minute dinner my kids actually ate.",
+      "Our family step challenge, week one.",
+      "How I track what I eat between school runs.",
+    ],
+    formats: [
+      "A real weekday from start to finish",
+      "A quick dinner from AI Recipes",
+      "Family step contest updates",
+      "A short at-home workout from AI Trainer",
+    ],
+    dos: [
+      "Show real, busy routines",
+      "Use free Contests for family challenges",
+      "Keep it about time saved and habits",
+    ],
+    donts: [
+      "Judge other parents' choices",
+      "Show children's personal details",
+      "Promise weight results",
+    ],
+  },
 ] as const;
 
 /**
@@ -421,7 +493,7 @@ export const creatorContact = {
     "One inbox for applications, drafts, questions about a claim, and anything the brief does not cover.",
   /** What to put in a submission. Kept as a checklist — it is a task, not prose. */
   submissionTitle: "Sending a draft for review",
-  submissionLead: "Include all three and the first reply can be an approval rather than a question.",
+  submissionLead: "During the trial, include all three and the first reply can be an approval rather than a question.",
   submission: [
     "Your draft caption, and the video file or the script",
     "The promo code and tracking link you were issued",
