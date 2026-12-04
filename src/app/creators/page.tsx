@@ -77,6 +77,8 @@ function Chevron() {
 
 export default function CreatorsPage() {
   const mailto = `mailto:${partnersEmail}?subject=${encodeURIComponent("Vygor creator submission")}`;
+  // The Apply email also carries a short template, so applicants know what to send.
+  const applyMailto = `mailto:${partnersEmail}?subject=${encodeURIComponent("Vygor creator submission")}&body=${encodeURIComponent(creatorsIntro.applyBody)}`;
   // Same split the homepage hero uses: everything before the accent renders
   // plain, the accent itself takes the brand gradient.
   const heroLead = creatorsIntro.title.slice(0, creatorsIntro.title.lastIndexOf(creatorsIntro.accent));
@@ -125,13 +127,14 @@ export default function CreatorsPage() {
                 <p className="mt-4 text-[0.95rem] font-medium text-ink-3">{creatorsIntro.price}</p>
 
                 <div className="mt-9 flex flex-wrap items-center gap-4">
-                  <ApplyButton href={mailto} />
+                  <ApplyButton href={applyMailto} />
                   {/* Out to the consumer site, not to "/" — a creator wants to
                       see what their own audience will land on. */}
                   <ButtonLink href={siteUrl} variant="secondary" size="lg" external withArrow>
                     Visit vygor.app
                   </ButtonLink>
                 </div>
+                <p className="mt-4 max-w-md text-[0.88rem] leading-relaxed text-ink-3">{creatorsIntro.applyHint}</p>
               </div>
             </Reveal>
 
@@ -225,6 +228,23 @@ export default function CreatorsPage() {
                 </li>
               ))}
             </ul>
+          </Reveal>
+
+          {/* Who should apply. Same check-mark treatment as the draft checklist in Contact. */}
+          <Reveal delay={120}>
+            <div className="mt-10 rounded-2xl bg-tint p-6 ring-1 ring-line sm:p-7">
+              <h3 className="font-semibold text-ink">{creatorBenefits.fit.title}</h3>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                {creatorBenefits.fit.items.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-leaf-500 text-deep">
+                      <Check size={12} />
+                    </span>
+                    <span className="text-[0.95rem] leading-relaxed text-ink-2">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </Reveal>
         </div>
       </section>
