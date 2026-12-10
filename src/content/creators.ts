@@ -501,3 +501,137 @@ export const creatorContact = {
   ],
   turnaround: "Expect a reply within two working days.",
 } as const;
+
+/**
+ * Onboarding: getting into the brand TikTok account (monthly partners).
+ *
+ * The web version of the PDF guide served from public/creators and linked for
+ * download. Keep the two in step: if the steps change, update this text and
+ * upload a new PDF under a NEW file name (public files are cached for a year).
+ * Share /creators#onboarding.
+ */
+export const creatorOnboarding = {
+  kicker: "Onboarding",
+  title: "Get into your brand TikTok account.",
+  lead:
+    "Welcome to the Vygor Creator Program. We're so happy to have you with us! This guide gets you set up on your brand TikTok account. It takes about 10 minutes. There's no password to remember: you get a fresh login code each time you sign in.",
+  pdf: {
+    href: "/creators/Vygor%20Creator%20Guide%20-%20Brand%20TikTok%20Account.pdf",
+    filename: "Vygor Creator Guide - Brand TikTok Account.pdf",
+    label: "Download the PDF guide",
+    note: "The same guide with screenshots of every step. 5 pages.",
+  },
+  haveReady: {
+    title: "Have ready",
+    items: [
+      "The email you shared with us for TikTok Business Center, and access to its inbox. Use the email you already have a Business Center account with. If you don't have one, you'll create a Business Center account in step A1 using the email you gave us. We use it to give you access to your new TikTok account.",
+      "The TikTok app, updated to the latest version",
+      "A browser on your phone or computer",
+    ],
+  },
+  overview: {
+    title: "How to get access to your brand account",
+    note: "Steps 2 and 4 involve a code. About 10 minutes in total.",
+    steps: [
+      { label: "Step 1 · Browser", title: "Accept invite", detail: "Log in or sign up. First time only" },
+      { label: "Step 2 · Code", title: "Get login code", detail: "Username + code. Lasts 5 minutes" },
+      { label: "Step 3 · TikTok app", title: "Log in", detail: "Username, then the code as password" },
+      { label: "Step 4 · Code", title: "Verify email", detail: "Enter the code sent to your email" },
+    ],
+  },
+  parts: [
+    {
+      id: "part-a",
+      label: "Part A",
+      title: "In your browser (phone or computer)",
+      groups: [
+        {
+          title: "A1. Accept our invite (first time only)",
+          intro: "",
+          steps: [
+            { title: "Open the invite.", body: "Find the email “Invitation to join TikTok Business Center” from TikTok For Business. Tap Accept, or open the link under it." },
+            { title: "Log in or sign up on business.tiktok.com.", body: "The invite opens the TikTok for Business login page. Use only the email you gave us: it's the only email linked to your account. Already have a TikTok for Business account with that email? Tap Log in. Don't have one? Tap Sign up, create one with that email and enter the code TikTok emails you." },
+            { title: "Carry on with A2.", body: "Once you're in, you land on Select an account." },
+          ],
+        },
+        {
+          title: "A2. Get your login code",
+          intro: "Go to business.tiktok.com and log in with the email you gave us. First time? You're already in from A1, so start at step 1.",
+          steps: [
+            { title: "Open our Business Center.", body: "On Select an account, tap the open icon next to Vygor_bc_cwywfh." },
+            { title: "Tap Accounts", body: "in the left menu." },
+            { title: "Tap TikTok accounts.", body: "Your account shows with its name and username." },
+            { title: "Tap Get login code", body: "next to your account. Not “Go to Business Suite”." },
+            { title: "Note the username and code.", body: "Check the username matches the one we sent you. The code expires in 5 minutes, so go straight to the TikTok app. Expired? Tap Resend password." },
+          ],
+        },
+      ],
+    },
+    {
+      id: "part-b",
+      label: "Part B",
+      title: "On your phone",
+      groups: [
+        {
+          title: "In the TikTok app",
+          intro: "",
+          steps: [
+            { title: "B1. Add account.", body: "Already logged in to TikTok? Go to Profile, tap your name, then Add account. Your personal account stays logged in." },
+            { title: "B2. Tap Log in.", body: "Don't sign up. The account already exists." },
+            { title: "B3. Tap Use phone / email / username.", body: "Don't use Facebook, Apple or Google." },
+            { title: "B4. Enter the username, then the code.", body: "Tap Email / Username, type the username and tap Continue. A password box appears: type the one-time code you got from business.tiktok.com and tap Log in. Password wrong? The code has expired (each one lasts 5 minutes). Go back to business.tiktok.com and tap Resend password, or Get login code again." },
+            { title: "B5. Verify your email.", body: "This is TikTok's standard security check. TikTok sends a code to the email you gave us, the one linked to your business.tiktok.com account. Enter that code in the app, and you're in." },
+          ],
+        },
+      ],
+    },
+  ],
+  check: { strong: "Before you post, check the name at the top of your profile.", rest: "Tap it any time to switch accounts." },
+  grow: {
+    title: "Get your account ready to grow",
+    lead: "You're logged in. Two quick stages before your first post make a big difference to your views.",
+    stages: [
+      {
+        title: "Day 1 · Set up your profile",
+        meta: "15 minutes",
+        text: "",
+        items: [
+          { title: "Photo:", body: "your face, not a logo. People follow people." },
+          { title: "Display name:", body: "your name plus a niche word." },
+          { title: "Bio:", body: "one casual line about who the account helps, with Vygor on a second line. For example: “Busy mom figuring out healthy eating 🍳 / using @vygorapp”." },
+          { title: "Link and offer code:", body: "add your tracking link and your offer code (both provided by Vygor) to your bio." },
+          { title: "SideShift:", body: "add the new handle in SideShift so we can track the account for the campaign." },
+        ],
+      },
+      {
+        title: "Days 2–3 · Warm up the account",
+        meta: "30–60 minutes a day · no posting yet",
+        text: "A brand-new account has no history, so TikTok doesn't know who to show it to. Skipping this step is why brand accounts get stuck around 200 views.",
+        items: [
+          { title: "Search your niche:", body: "terms like “healthy meals for busy moms”, “macro tracking”, “meal prep”." },
+          { title: "Watch", body: "niche videos almost to the end." },
+          { title: "Like and save", body: "the good ones." },
+          { title: "Comment", body: "a few real comments. No spam." },
+          { title: "Follow", body: "5–10 niche creators a day." },
+          { title: "Skip", body: "anything off-topic. Every off-topic like confuses TikTok." },
+        ],
+      },
+    ],
+    ready: { strong: "You're ready to post when your For You feed is full of your niche.", rest: "Not there after day 3? Keep warming up for another day or two." },
+  },
+  stuck: {
+    title: "Stuck?",
+    rows: [
+      { problem: "No invite email", fix: "Check spam, then message us to resend." },
+      { problem: "No Get login code button", fix: "Message us. Your access isn't switched on yet." },
+      { problem: "“Incorrect password”", fix: "Codes expire after 5 minutes. Get a new one (A2) and use it straight away." },
+      { problem: "Logged out later", fix: "Repeat A2 and Part B." },
+    ],
+    dont: "Please don't change the account's email, phone, username or password, or share your login code.",
+    help: "with a screenshot of where you're stuck, and we'll look into it.",
+  },
+  thanks: {
+    title: "We're glad you're here",
+    body: "Thank you for joining the Vygor Creator Program. We love working with you and can't wait to see what you create!",
+  },
+} as const;
