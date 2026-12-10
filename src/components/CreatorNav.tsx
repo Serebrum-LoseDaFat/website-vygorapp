@@ -44,7 +44,7 @@ const SECTIONS = [
   { id: "best-practice", label: "Best practice" },
   { id: "compliance", label: "Compliance" },
   { id: "segments", label: "Segments" },
-  { id: "onboarding", label: "Onboarding" },
+  { id: "onboarding", label: "Account setup" },
   { id: "contact", label: "Contact" },
 ] as const;
 
