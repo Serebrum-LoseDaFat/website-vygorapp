@@ -558,18 +558,18 @@ export default function CreatorsPage() {
 
       {/* ---------------- onboarding ---------------- */}
       {/* Web version of the brand TikTok account guide, with the PDF one click away.
-          Shared with creators as /creators#onboarding. The long parts sit behind
+          Shared with creators as /creators#account-setup. The long parts sit behind
           <details>, like the rest of the page, so the section scans at a glance. */}
       <section
-        id="onboarding"
-        aria-labelledby="onboarding-heading"
+        id="account-setup"
+        aria-labelledby="account-setup-heading"
         className="scroll-mt-[2.25rem] lg:scroll-mt-0 bg-white py-20 sm:py-24"
       >
         <div className="shell">
           <Reveal>
             <div className="max-w-2xl">
               <SectionKicker>{creatorOnboarding.kicker}</SectionKicker>
-              <h2 id="onboarding-heading" className="mt-3 text-[length:var(--text-h2)] text-ink">
+              <h2 id="account-setup-heading" className="mt-3 text-[length:var(--text-h2)] text-ink">
                 {creatorOnboarding.title}
               </h2>
               <p className="mt-4 text-[0.95rem] font-semibold text-cyan-700">{creatorOnboarding.audience}</p>
