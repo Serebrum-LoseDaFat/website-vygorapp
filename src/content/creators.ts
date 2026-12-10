@@ -508,7 +508,7 @@ export const creatorContact = {
  * The web version of the PDF guide served from public/creators and linked for
  * download. Keep the two in step: if the steps change, update this text and
  * upload a new PDF under a NEW file name (public files are cached for a year).
- * Share /creators#onboarding.
+ * Share /creators#account-setup.
  */
 export const creatorOnboarding = {
   kicker: "Account setup",
