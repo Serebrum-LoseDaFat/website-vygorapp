@@ -511,7 +511,7 @@ export const creatorContact = {
  * Share /creators#onboarding.
  */
 export const creatorOnboarding = {
-  kicker: "Onboarding",
+  kicker: "Account setup",
   title: "Get into your brand TikTok account.",
   /** Shown under the heading: this section is for accepted monthly partners, not applicants. */
   audience: "For monthly partners. When your brand account is ready, you'll get an invite email from TikTok, then follow these steps.",
