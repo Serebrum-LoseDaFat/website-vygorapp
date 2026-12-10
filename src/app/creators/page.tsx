@@ -15,6 +15,7 @@ import {
   creatorCompliance,
   creatorSegments,
   creatorContact,
+  creatorOnboarding,
 } from "@/content/creators";
 import { supportEmail as partnersEmail, siteUrl, links } from "@/lib/config";
 
@@ -79,6 +80,7 @@ export default function CreatorsPage() {
   const mailto = `mailto:${partnersEmail}?subject=${encodeURIComponent("Vygor creator submission")}`;
   // The Apply email also carries a short template, so applicants know what to send.
   const applyMailto = `mailto:${partnersEmail}?subject=${encodeURIComponent("Vygor creator submission")}&body=${encodeURIComponent(creatorsIntro.applyBody)}`;
+  const helpMailto = `mailto:${partnersEmail}?subject=${encodeURIComponent("Help with my brand TikTok account")}`;
   // Same split the homepage hero uses: everything before the accent renders
   // plain, the accent itself takes the brand gradient.
   const heroLead = creatorsIntro.title.slice(0, creatorsIntro.title.lastIndexOf(creatorsIntro.accent));
@@ -549,6 +551,218 @@ export default function CreatorsPage() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ---------------- onboarding ---------------- */}
+      {/* Web version of the brand TikTok account guide, with the PDF one click away.
+          Shared with creators as /creators#onboarding. The long parts sit behind
+          <details>, like the rest of the page, so the section scans at a glance. */}
+      <section
+        id="onboarding"
+        aria-labelledby="onboarding-heading"
+        className="scroll-mt-[2.25rem] lg:scroll-mt-0 bg-white py-20 sm:py-24"
+      >
+        <div className="shell">
+          <Reveal>
+            <div className="max-w-2xl">
+              <SectionKicker>{creatorOnboarding.kicker}</SectionKicker>
+              <h2 id="onboarding-heading" className="mt-3 text-[length:var(--text-h2)] text-ink">
+                {creatorOnboarding.title}
+              </h2>
+              <p className="mt-5 text-[length:var(--text-lead)] leading-relaxed text-ink-2">
+                {creatorOnboarding.lead}
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <ButtonLink
+                  href={creatorOnboarding.pdf.href}
+                  external
+                  download={creatorOnboarding.pdf.filename}
+                  variant="primary"
+                  size="md"
+                  withArrow
+                >
+                  {creatorOnboarding.pdf.label}
+                </ButtonLink>
+                <p className="text-[0.88rem] text-ink-3">{creatorOnboarding.pdf.note}</p>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={60}>
+            <div className="mt-12 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+              <div className="rounded-2xl bg-tint p-6 ring-1 ring-line sm:p-7">
+                <h3 className="font-semibold text-ink">{creatorOnboarding.haveReady.title}</h3>
+                <ul className="mt-4 space-y-3">
+                  {creatorOnboarding.haveReady.items.map((item) => (
+                    <li key={item} className="flex items-start gap-3">
+                      <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-leaf-500 text-deep">
+                        <Check size={12} />
+                      </span>
+                      <span className="text-[0.95rem] leading-relaxed text-ink-2">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="font-semibold text-ink">{creatorOnboarding.overview.title}</h3>
+                <ol className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {creatorOnboarding.overview.steps.map((s) => (
+                    <li
+                      key={s.title}
+                      className={[
+                        "rounded-2xl p-4 ring-1",
+                        s.label.includes("Code") ? "bg-mist ring-cyan-600/40" : "bg-white ring-line",
+                      ].join(" ")}
+                    >
+                      <span className="block text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-cyan-700">
+                        {s.label}
+                      </span>
+                      <span className="mt-1 block font-semibold text-ink">{s.title}</span>
+                      <span className="mt-1 block text-[0.9rem] leading-snug text-ink-2">{s.detail}</span>
+                    </li>
+                  ))}
+                </ol>
+                <p className="mt-3 text-[0.85rem] text-ink-3">{creatorOnboarding.overview.note}</p>
+              </div>
+            </div>
+          </Reveal>
+
+          <div className="mt-12 divide-y divide-line border-y border-line">
+            {creatorOnboarding.parts.map((part) => (
+              <details key={part.id} id={part.id} className="group faq-item scroll-mt-24">
+                <summary
+                  className="flex cursor-pointer list-none items-center justify-between gap-6 py-5
+                  text-left transition-colors duration-200 hover:text-cyan-700 [&::-webkit-details-marker]:hidden"
+                >
+                  <span className="flex min-w-0 flex-wrap items-center gap-3">
+                    <span className="shrink-0 rounded-full bg-leaf-500 px-2.5 py-0.5 text-[0.75rem] font-bold uppercase tracking-wide text-deep">
+                      {part.label}
+                    </span>
+                    <span className="text-[1.02rem] font-semibold leading-snug text-ink">{part.title}</span>
+                  </span>
+                  <Chevron />
+                </summary>
+                <div className="space-y-7 pb-8">
+                  {part.groups.map((group) => (
+                    <div key={group.title}>
+                      <h4 className="font-semibold text-ink">{group.title}</h4>
+                      {group.intro ? (
+                        <p className="mt-2 max-w-3xl text-[0.95rem] leading-relaxed text-ink-2">{group.intro}</p>
+                      ) : null}
+                      <ol
+                        className={[
+                          "mt-3 max-w-3xl space-y-2.5 text-[0.95rem] leading-relaxed text-ink-2",
+                          part.id === "part-a" ? "list-decimal pl-5 marker:font-semibold marker:text-cyan-700" : "list-none",
+                        ].join(" ")}
+                      >
+                        {group.steps.map((s) => (
+                          <li key={s.title}>
+                            <span className="font-semibold text-ink">{s.title}</span> {s.body}
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  ))}
+                  {part.id === "part-b" ? (
+                    <p className="max-w-3xl rounded-xl border-l-4 border-cyan-600 bg-mist p-4 text-[0.95rem] leading-relaxed text-ink-2">
+                      <span className="font-semibold text-ink">{creatorOnboarding.check.strong}</span>{" "}
+                      {creatorOnboarding.check.rest}
+                    </p>
+                  ) : null}
+                </div>
+              </details>
+            ))}
+
+            <details id="get-ready" className="group faq-item scroll-mt-24">
+              <summary
+                className="flex cursor-pointer list-none items-center justify-between gap-6 py-5
+                text-left transition-colors duration-200 hover:text-cyan-700 [&::-webkit-details-marker]:hidden"
+              >
+                <span className="flex min-w-0 flex-wrap items-center gap-3">
+                  <span className="shrink-0 rounded-full bg-mist px-2.5 py-0.5 text-[0.75rem] font-bold uppercase tracking-wide text-cyan-700 ring-1 ring-line">
+                    Days 1–3
+                  </span>
+                  <span className="text-[1.02rem] font-semibold leading-snug text-ink">{creatorOnboarding.grow.title}</span>
+                </span>
+                <Chevron />
+              </summary>
+              <div className="pb-8">
+                <p className="max-w-3xl text-[0.95rem] leading-relaxed text-ink-2">{creatorOnboarding.grow.lead}</p>
+                <div className="mt-5 grid gap-5 lg:grid-cols-2">
+                  {creatorOnboarding.grow.stages.map((stage) => (
+                    <div key={stage.title} className="rounded-2xl bg-tint p-6 ring-1 ring-line">
+                      <h4 className="font-semibold text-ink">{stage.title}</h4>
+                      <p className="mt-1 text-[0.85rem] font-medium text-ink-3">{stage.meta}</p>
+                      {stage.text ? (
+                        <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-2">{stage.text}</p>
+                      ) : null}
+                      <ul className="mt-3 space-y-2 text-[0.95rem] leading-relaxed text-ink-2">
+                        {stage.items.map((item) => (
+                          <li key={item.title} className="flex items-start gap-2.5">
+                            <span aria-hidden="true" className="mt-2 inline-block size-1.5 shrink-0 rounded-full bg-cyan-600" />
+                            <span>
+                              <span className="font-semibold text-ink">{item.title}</span> {item.body}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-5 max-w-3xl rounded-xl border-l-4 border-leaf-500 bg-tint p-4 text-[0.95rem] leading-relaxed text-ink-2">
+                  <span className="font-semibold text-ink">{creatorOnboarding.grow.ready.strong}</span>{" "}
+                  {creatorOnboarding.grow.ready.rest}
+                </p>
+              </div>
+            </details>
+
+            <details id="stuck" className="group faq-item scroll-mt-24">
+              <summary
+                className="flex cursor-pointer list-none items-center justify-between gap-6 py-5
+                text-left transition-colors duration-200 hover:text-cyan-700 [&::-webkit-details-marker]:hidden"
+              >
+                <span className="flex min-w-0 flex-wrap items-center gap-3">
+                  <span className="shrink-0 rounded-full bg-mist px-2.5 py-0.5 text-[0.75rem] font-bold uppercase tracking-wide text-cyan-700 ring-1 ring-line">
+                    Help
+                  </span>
+                  <span className="text-[1.02rem] font-semibold leading-snug text-ink">{creatorOnboarding.stuck.title}</span>
+                </span>
+                <Chevron />
+              </summary>
+              <div className="pb-8">
+                <dl className="max-w-3xl divide-y divide-line rounded-2xl ring-1 ring-line">
+                  {creatorOnboarding.stuck.rows.map((row) => (
+                    <div key={row.problem} className="grid gap-1 p-4 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-6">
+                      <dt className="font-semibold text-ink">{row.problem}</dt>
+                      <dd className="text-[0.95rem] leading-relaxed text-ink-2">{row.fix}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-5 max-w-3xl text-[0.95rem] leading-relaxed text-ink-2">
+                  <span className="font-semibold text-ink">{creatorOnboarding.stuck.dont}</span>
+                </p>
+                <p className="mt-2 max-w-3xl text-[0.95rem] leading-relaxed text-ink-2">
+                  Need help? Email{" "}
+                  <a
+                    href={helpMailto}
+                    className="font-semibold text-cyan-700 underline decoration-cyan-700/30 underline-offset-4 hover:decoration-cyan-700"
+                  >
+                    {partnersEmail}
+                  </a>{" "}
+                  {creatorOnboarding.stuck.help}
+                </p>
+              </div>
+            </details>
+          </div>
+
+          <Reveal>
+            <div className="mt-12 rounded-2xl bg-tint p-7 text-center ring-1 ring-line sm:p-8">
+              <h3 className="text-[1.25rem] font-bold text-ink">{creatorOnboarding.thanks.title}</h3>
+              <p className="mx-auto mt-2 max-w-2xl leading-relaxed text-ink-2">{creatorOnboarding.thanks.body}</p>
+            </div>
+          </Reveal>
         </div>
       </section>
 
