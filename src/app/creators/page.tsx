@@ -6,6 +6,7 @@ import { SendDraftButton } from "@/components/SendDraftButton";
 import { ApplyButton } from "@/components/ApplyButton";
 import { PhoneFrame } from "@/components/PhoneFrame";
 import { CreatorNav } from "@/components/CreatorNav";
+import { OpenDetailsFromHash } from "@/components/OpenDetailsFromHash";
 import { Check, Close, Plus, Sparkle, InstagramColor, TiktokColor } from "@/components/Icons";
 import {
   creatorsIntro,
@@ -105,6 +106,7 @@ export default function CreatorsPage() {
           that overflows. */}
       <div className="lg:flex">
         <CreatorNav />
+        <OpenDetailsFromHash />
         <div className="min-w-0 flex-1">
 
       {/* ---------------- hero ---------------- */}
@@ -570,6 +572,7 @@ export default function CreatorsPage() {
               <h2 id="onboarding-heading" className="mt-3 text-[length:var(--text-h2)] text-ink">
                 {creatorOnboarding.title}
               </h2>
+              <p className="mt-4 text-[0.95rem] font-semibold text-cyan-700">{creatorOnboarding.audience}</p>
               <p className="mt-5 text-[length:var(--text-lead)] leading-relaxed text-ink-2">
                 {creatorOnboarding.lead}
               </p>
