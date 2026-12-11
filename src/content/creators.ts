@@ -508,15 +508,37 @@ export const creatorContact = {
  * The web version of the PDF guide served from public/creators and linked for
  * download. Keep the two in step: if the steps change, update this text and
  * upload a new PDF under a NEW file name (public files are cached for a year).
- * Share /creators#account-setup.
+ * Share /creators#onboarding (the older /creators#account-setup still works).
  */
 export const creatorOnboarding = {
-  kicker: "Account setup",
-  title: "Get into your brand TikTok account.",
+  kicker: "Onboarding",
+  title: "Get set up with Vygor.",
   /** Shown under the heading: this section is for accepted monthly partners, not applicants. */
   audience: "For monthly partners. When your brand account is ready, you'll get an invite email from TikTok, then follow these steps.",
-  lead:
-    "Welcome to the Vygor Creator Program. We're so happy to have you with us! This guide gets you set up on your brand TikTok account. It takes about 10 minutes. There's no password to remember: you get a fresh login code each time you sign in.",
+  lead: "Welcome to the Vygor Creator Program. We're so happy to have you with us! Getting set up takes two steps.",
+  /** Step 1: full access to the app. We switch Premium on from our side, so creators never pay or share payment details with Apple. */
+  appAccess: {
+    label: "Step 1",
+    title: "Get full access to the Vygor app",
+    intro: "Need full access to the app? We switch Vygor Premium on for you, free, so you never have to share payment details with Apple.",
+    steps: [
+      { title: "Download Vygor", body: "from the App Store and sign up." },
+      { title: "Send us the email you signed up with.", body: "We switch on full access from our side. No subscription, no payment details." },
+    ],
+    tip: {
+      strong: "Keep your email private:",
+      rest: "sign up with Sign in with Apple and choose Hide My Email. Apple gives you a private relay address (it ends in @privaterelay.appleid.com) that forwards to your inbox. Send us that address, not your real one.",
+    },
+    cta: "Email us your sign-up email",
+    emailSubject: "Vygor app access",
+    emailBody: "The email I signed up to Vygor with:\n",
+  },
+  /** Step 2: the brand TikTok account (monthly partners). The PDF below covers this step. */
+  tiktok: {
+    label: "Step 2",
+    title: "Get into your brand TikTok account",
+    intro: "This guide gets you set up on your brand TikTok account. It takes about 10 minutes. There's no password to remember: you get a fresh login code each time you sign in.",
+  },
   pdf: {
     href: "/creators/Vygor%20Creator%20Guide%20-%20Brand%20TikTok%20Account.pdf",
     filename: "Vygor Creator Guide - Brand TikTok Account.pdf",
@@ -533,12 +555,12 @@ export const creatorOnboarding = {
   },
   overview: {
     title: "How to get access to your brand account",
-    note: "Steps 2 and 4 involve a code. About 10 minutes in total.",
+    note: "Highlighted steps involve a code. About 10 minutes in total.",
     steps: [
-      { label: "Step 1 · Browser", title: "Accept invite", detail: "Log in or sign up. First time only" },
-      { label: "Step 2 · Code", title: "Get login code", detail: "Username + code. Lasts 5 minutes" },
-      { label: "Step 3 · TikTok app", title: "Log in", detail: "Username, then the code as password" },
-      { label: "Step 4 · Code", title: "Verify email", detail: "Enter the code sent to your email" },
+      { label: "In your browser", title: "Accept invite", detail: "Log in or sign up. First time only" },
+      { label: "Browser · Code", title: "Get login code", detail: "Username + code. Lasts 5 minutes" },
+      { label: "In the TikTok app", title: "Log in", detail: "Username, then the code as password" },
+      { label: "TikTok app · Code", title: "Verify email", detail: "Enter the code sent to your email" },
     ],
   },
   parts: [
