@@ -82,6 +82,7 @@ export default function CreatorsPage() {
   // The Apply email also carries a short template, so applicants know what to send.
   const applyMailto = `mailto:${partnersEmail}?subject=${encodeURIComponent("Vygor creator submission")}&body=${encodeURIComponent(creatorsIntro.applyBody)}`;
   const helpMailto = `mailto:${partnersEmail}?subject=${encodeURIComponent("Help with my brand TikTok account")}`;
+  const accessMailto = `mailto:${partnersEmail}?subject=${encodeURIComponent(creatorOnboarding.appAccess.emailSubject)}&body=${encodeURIComponent(creatorOnboarding.appAccess.emailBody)}`;
   // Same split the homepage hero uses: everything before the accent renders
   // plain, the accent itself takes the brand gradient.
   const heroLead = creatorsIntro.title.slice(0, creatorsIntro.title.lastIndexOf(creatorsIntro.accent));
@@ -558,25 +559,69 @@ export default function CreatorsPage() {
 
       {/* ---------------- onboarding ---------------- */}
       {/* Web version of the brand TikTok account guide, with the PDF one click away.
-          Shared with creators as /creators#account-setup. The long parts sit behind
+          Shared as /creators#onboarding (#account-setup also works). The long parts sit behind
           <details>, like the rest of the page, so the section scans at a glance. */}
       <section
-        id="account-setup"
-        aria-labelledby="account-setup-heading"
-        className="scroll-mt-[2.25rem] lg:scroll-mt-0 bg-white py-20 sm:py-24"
+        id="onboarding"
+        aria-labelledby="onboarding-heading"
+        className="relative scroll-mt-[2.25rem] lg:scroll-mt-0 bg-white py-20 sm:py-24"
       >
+        {/* Keeps the older /creators#account-setup link working. */}
+        <span id="account-setup" aria-hidden="true" className="absolute top-0 scroll-mt-[2.25rem] lg:scroll-mt-0" />
         <div className="shell">
           <Reveal>
             <div className="max-w-2xl">
               <SectionKicker>{creatorOnboarding.kicker}</SectionKicker>
-              <h2 id="account-setup-heading" className="mt-3 text-[length:var(--text-h2)] text-ink">
+              <h2 id="onboarding-heading" className="mt-3 text-[length:var(--text-h2)] text-ink">
                 {creatorOnboarding.title}
               </h2>
-              <p className="mt-4 text-[0.95rem] font-semibold text-cyan-700">{creatorOnboarding.audience}</p>
               <p className="mt-5 text-[length:var(--text-lead)] leading-relaxed text-ink-2">
                 {creatorOnboarding.lead}
               </p>
-              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+            </div>
+          </Reveal>
+
+          {/* Step 1: full app access. Creators sign up, then send us the email they used
+              (ideally an Apple private relay address); we switch Premium on from our side. */}
+          <Reveal delay={60}>
+            <div id="app-access" className="mt-10 scroll-mt-24 rounded-2xl bg-tint p-6 ring-1 ring-line sm:p-8">
+              <p className="text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-cyan-700">
+                {creatorOnboarding.appAccess.label}
+              </p>
+              <h3 className="mt-2 text-[1.35rem] font-bold leading-snug text-ink">{creatorOnboarding.appAccess.title}</h3>
+              <p className="mt-2 max-w-3xl text-[0.95rem] leading-relaxed text-ink-2">{creatorOnboarding.appAccess.intro}</p>
+              <ol className="mt-4 max-w-3xl list-decimal space-y-2.5 pl-5 text-[0.95rem] leading-relaxed text-ink-2 marker:font-semibold marker:text-cyan-700">
+                {creatorOnboarding.appAccess.steps.map((s) => (
+                  <li key={s.title}>
+                    <span className="font-semibold text-ink">{s.title}</span> {s.body}
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-4 max-w-3xl rounded-xl border-l-4 border-cyan-600 bg-white p-4 text-[0.95rem] leading-relaxed text-ink-2">
+                <span className="font-semibold text-ink">{creatorOnboarding.appAccess.tip.strong}</span>{" "}
+                {creatorOnboarding.appAccess.tip.rest}
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <ButtonLink href={accessMailto} variant="primary" size="md" withArrow>
+                  {creatorOnboarding.appAccess.cta}
+                </ButtonLink>
+                <ButtonLink href={links.appStore} external variant="secondary" size="md" withArrow>
+                  Download Vygor
+                </ButtonLink>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Step 2: the brand TikTok account, with the PDF guide. */}
+          <Reveal delay={60}>
+            <div id="brand-tiktok" className="mt-14 max-w-2xl scroll-mt-24">
+              <p className="text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-cyan-700">
+                {creatorOnboarding.tiktok.label}
+              </p>
+              <h3 className="mt-2 text-[1.35rem] font-bold leading-snug text-ink">{creatorOnboarding.tiktok.title}</h3>
+              <p className="mt-3 text-[0.95rem] font-semibold text-cyan-700">{creatorOnboarding.audience}</p>
+              <p className="mt-3 leading-relaxed text-ink-2">{creatorOnboarding.tiktok.intro}</p>
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
                 <ButtonLink
                   href={creatorOnboarding.pdf.href}
                   external
