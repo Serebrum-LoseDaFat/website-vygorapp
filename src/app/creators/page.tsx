@@ -597,10 +597,14 @@ export default function CreatorsPage() {
                   </li>
                 ))}
               </ol>
-              <p className="mt-4 max-w-3xl rounded-xl border-l-4 border-cyan-600 bg-white p-4 text-[0.95rem] leading-relaxed text-ink-2">
-                <span className="font-semibold text-ink">{creatorOnboarding.appAccess.tip.strong}</span>{" "}
-                {creatorOnboarding.appAccess.tip.rest}
-              </p>
+              <div className="mt-4 max-w-3xl rounded-xl border-l-4 border-cyan-600 bg-white p-4">
+                <p className="font-semibold text-ink">{creatorOnboarding.appAccess.relay.title}</p>
+                <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-[0.95rem] leading-relaxed text-ink-2 marker:font-semibold marker:text-cyan-700">
+                  {creatorOnboarding.appAccess.relay.steps.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+              </div>
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <ButtonLink href={accessMailto} variant="primary" size="md" withArrow>
                   {creatorOnboarding.appAccess.cta}
