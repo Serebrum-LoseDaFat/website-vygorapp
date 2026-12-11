@@ -520,14 +520,19 @@ export const creatorOnboarding = {
   appAccess: {
     label: "Step 1",
     title: "Get full access to the Vygor app",
-    intro: "Need full access to the app? We switch Vygor Premium on for you, free, so you never have to share payment details with Apple.",
+    intro: "Need full access to the app? We switch on Vygor Premium for you from our end, free for the length of your creator partnership.",
     steps: [
       { title: "Download Vygor", body: "from the App Store and sign up." },
-      { title: "Send us the email you signed up with.", body: "We switch on full access from our side. No subscription, no payment details." },
+      { title: "Send us the email you signed up with.", body: "That's either your own email or, if you used “Sign in with Apple”, the private relay address Apple gave you." },
     ],
-    tip: {
-      strong: "Keep your email private:",
-      rest: "sign up with Sign in with Apple and choose Hide My Email. Apple gives you a private relay address (it ends in @privaterelay.appleid.com) that forwards to your inbox. Send us that address, not your real one.",
+    /** How to find the Apple private relay address. Paths checked against Apple Support (102571, 105078), Dec 2026. */
+    relay: {
+      title: "Where to find your private relay address",
+      steps: [
+        "On your iPhone, open Settings and tap your name at the top.",
+        "Tap Sign in with Apple, then tap Vygor.",
+        "Your private relay address is shown there. It ends in @privaterelay.appleid.com or @private.icloud.com. Copy it and send it to us.",
+      ],
     },
     cta: "Email us your sign-up email",
     emailSubject: "Vygor app access",
