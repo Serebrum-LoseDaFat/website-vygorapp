@@ -682,34 +682,6 @@ export default function CreatorsPage() {
                       Watch on YouTube
                     </a>
                   </p>
-                  <p className="mt-4 rounded-xl border-l-4 border-cyan-600 bg-mist p-4 text-[0.92rem] leading-relaxed text-ink-2">
-                    <span className="font-semibold text-ink">{g.path.strong}</span> {g.path.rest}
-                  </p>
-                  {g.ways ? (
-                    <details className="group faq-item mt-4 border-t border-line">
-                      <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-left transition-colors duration-200 hover:text-cyan-700 [&::-webkit-details-marker]:hidden">
-                        <span className="font-semibold text-ink">{g.ways.title}</span>
-                        <Chevron />
-                      </summary>
-                      <ul className="space-y-3 pb-4">
-                        {g.ways.rows.map((w) => (
-                          <li key={w.way} className="rounded-2xl bg-tint p-4 ring-1 ring-line">
-                            <p className="font-semibold text-ink">{w.way}</p>
-                            <p className="mt-1 text-[0.92rem] leading-relaxed text-ink-2">
-                              <span className="font-semibold text-ink">Use it when:</span> {w.when}
-                            </p>
-                            <p className="mt-1 text-[0.92rem] leading-relaxed text-ink-2">
-                              <span className="font-semibold text-ink">Good to film with:</span> {w.film}
-                            </p>
-                            <p className="mt-1 text-[0.92rem] leading-relaxed text-ink-2">
-                              <span className="font-semibold text-ink">Tip:</span> {w.tip}
-                            </p>
-                          </li>
-                        ))}
-                      </ul>
-                      <p className="pb-4 text-[0.92rem] font-medium leading-relaxed text-ink-2">{g.ways.rule}</p>
-                    </details>
-                  ) : null}
                 </article>
               ))}
             </div>
