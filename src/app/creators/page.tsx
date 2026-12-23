@@ -12,7 +12,9 @@ import {
   creatorsIntro,
   creatorBenefits,
   creatorProduct,
-  creatorPractices,
+  creatorContentGuide,
+  creatorBestPractices,
+  creatorVideoGuide,
   creatorCompliance,
   creatorSegments,
   creatorContact,
@@ -318,128 +320,225 @@ export default function CreatorsPage() {
         </div>
       </section>
 
-      {/* ---------------- best practice ---------------- */}
-      <section id="best-practice" aria-labelledby="craft-heading" className="scroll-mt-[2.25rem] lg:scroll-mt-0 bg-white py-20 sm:py-24">
+      {/* ---------------- content guide ---------------- */}
+      {/* One section groups everything a creator needs to make a video: Best
+          practices, Segments, Video guide and Compliance, each with its own link
+          (/creators#best-practices, #segments, #video-guide, #compliance). */}
+      <section id="content-guide" aria-labelledby="content-guide-heading" className="scroll-mt-[2.25rem] lg:scroll-mt-0 bg-tint pb-14 pt-20 sm:pt-24">
         <div className="shell">
           <Reveal>
             <div className="max-w-2xl">
-              <SectionKicker>Best practice</SectionKicker>
-              <h2 id="craft-heading" className="mt-3 text-[length:var(--text-h2)] text-ink">
-                What makes a short-form video work.
+              <SectionKicker>{creatorContentGuide.kicker}</SectionKicker>
+              <h2 id="content-guide-heading" className="mt-3 text-[length:var(--text-h2)] text-ink">
+                {creatorContentGuide.title}
               </h2>
-              <p className="mt-5 text-[length:var(--text-lead)] leading-relaxed text-ink-2">
-                Eight rules that hold whatever your niche is. Open any one for the reasoning.
-              </p>
+              <p className="mt-5 text-[length:var(--text-lead)] leading-relaxed text-ink-2">{creatorContentGuide.lead}</p>
             </div>
-          </Reveal>
-
-          {/* Numbered rows rather than eight paragraph cards. Closed, the whole
-              section is scannable in a few seconds. */}
-          <Reveal delay={80}>
-            <div className="mt-12 grid gap-x-10 sm:grid-cols-2">
-              {creatorPractices.map((item, i) => (
-                <details key={item.title} className="group faq-item border-t border-line">
-                  <summary
-                    className="flex cursor-pointer list-none items-center justify-between gap-4 py-5
-                               text-left transition-colors duration-200 hover:text-cyan-700
-                               [&::-webkit-details-marker]:hidden"
+            <ol className="mt-8 flex flex-wrap gap-3">
+              {[
+                ["#best-practices", "Best practices"],
+                ["#segments", "Segments"],
+                ["#video-guide", "Video guide"],
+                ["#compliance", "Compliance"],
+              ].map(([href, label], i) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-[0.92rem] font-semibold text-ink ring-1 ring-line transition-colors hover:bg-mist hover:text-cyan-700"
                   >
-                    <span className="flex min-w-0 items-baseline gap-4">
-                      <span
-                        aria-hidden="true"
-                        className="shrink-0 text-[0.8rem] font-semibold tabular-nums text-cyan-700/70"
-                      >
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span className="font-semibold text-ink">{item.title}</span>
-                    </span>
-                    <Chevron />
-                  </summary>
-                  <div className="pb-5 pl-10 pr-10">
-                    <p className="text-[0.92rem] leading-relaxed text-ink-2">{item.body}</p>
-                  </div>
-                </details>
+                    <span className="text-[0.75rem] tabular-nums text-cyan-700">{String(i + 1).padStart(2, "0")}</span>
+                    {label}
+                  </a>
+                </li>
               ))}
-            </div>
+            </ol>
           </Reveal>
         </div>
       </section>
 
-      {/* ---------------- compliance ---------------- */}
-      {/* On the deep bed so it reads as the serious part of the page rather than
-          one more card grid. This is the section with legal consequences, and it
-          is the one section that does NOT hide its content behind a click. */}
-      <section
-        id="compliance"
-        aria-labelledby="compliance-heading"
-        className="grain scroll-mt-[2.25rem] lg:scroll-mt-0 bg-deep py-20 text-white sm:py-24"
-      >
+      {/* ---------------- best practices ---------------- */}
+      <section id="best-practices" aria-labelledby="best-practices-heading" className="scroll-mt-[2.25rem] lg:scroll-mt-0 bg-white py-20 sm:py-24">
         <div className="shell">
           <Reveal>
             <div className="max-w-2xl">
-              <p className="text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-aqua-300">
-                Compliance
-              </p>
-              <h2 id="compliance-heading" className="mt-3 text-[length:var(--text-h2)]">
-                {creatorCompliance.title}
+              <div className="flex flex-wrap items-center gap-3">
+                <SectionKicker>{creatorBestPractices.kicker}</SectionKicker>
+                <span className="rounded-full bg-leaf-500 px-3 py-1 text-[0.75rem] font-bold text-deep">
+                  {creatorBestPractices.campaign}
+                </span>
+              </div>
+              <h2 id="best-practices-heading" className="mt-3 text-[length:var(--text-h2)] text-ink">
+                {creatorBestPractices.title}
               </h2>
-              <p className="mt-5 text-[length:var(--text-lead)] leading-relaxed text-white/75">
-                {creatorCompliance.lead}
-              </p>
+              <p className="mt-5 text-[length:var(--text-lead)] leading-relaxed text-ink-2">{creatorBestPractices.lead}</p>
             </div>
           </Reveal>
 
-          <div className="mt-12 grid gap-6 lg:grid-cols-2">
-            <Reveal delay={60}>
-              <div className="h-full rounded-2xl bg-white/6 p-7 ring-1 ring-white/12">
-                <h3 className="flex items-center gap-2.5 font-semibold">
-                  <span className="inline-flex size-6 items-center justify-center rounded-full bg-leaf-500 text-deep">
-                    <Check size={14} />
-                  </span>
-                  Required on every post
-                </h3>
-                <ul className="mt-5 space-y-3">
-                  {creatorCompliance.required.map((rule) => (
-                    <li key={rule} className="flex items-start gap-3 text-[0.95rem] leading-relaxed">
-                      <span
-                        aria-hidden="true"
-                        className="mt-2 inline-block size-1.5 shrink-0 rounded-full bg-leaf-500"
-                      />
-                      <span className="text-white/85">{rule}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-
-            <Reveal delay={120}>
-              <div className="h-full rounded-2xl bg-white/6 p-7 ring-1 ring-white/12">
-                <h3 className="flex items-center gap-2.5 font-semibold">
-                  <span className="inline-flex size-6 items-center justify-center rounded-full bg-white/20 text-white">
-                    <Close size={13} />
-                  </span>
-                  Never allowed
-                </h3>
-                <ul className="mt-5 space-y-3">
-                  {creatorCompliance.prohibited.map((rule) => (
-                    <li key={rule} className="flex items-start gap-3 text-[0.95rem] leading-relaxed">
-                      <span
-                        aria-hidden="true"
-                        className="mt-2 inline-block size-1.5 shrink-0 rounded-full bg-white/45"
-                      />
-                      <span className="text-white/85">{rule}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          </div>
-
-          <Reveal delay={160}>
-            <p className="mt-8 max-w-3xl text-[0.95rem] leading-relaxed text-white/70">
-              {creatorCompliance.approval}
-            </p>
+          <Reveal delay={60}>
+            <h3 className="mt-12 font-semibold text-ink">{creatorBestPractices.glanceTitle}</h3>
+            <dl className="mt-4 grid gap-4 sm:grid-cols-2">
+              {creatorBestPractices.glance.map((g) => (
+                <div key={g.label} className="rounded-2xl bg-tint p-5 ring-1 ring-line">
+                  <dt className="text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-cyan-700">{g.label}</dt>
+                  <dd className="mt-1.5 text-[0.95rem] leading-relaxed text-ink-2">{g.value}</dd>
+                </div>
+              ))}
+            </dl>
           </Reveal>
+
+          <Reveal delay={60}>
+            <h3 className="mt-12 font-semibold text-ink">{creatorBestPractices.beatsTitle}</h3>
+            <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              {creatorBestPractices.beats.map((b, i) => (
+                <li
+                  key={b.name}
+                  className={["rounded-2xl p-4 ring-1", b.name === "Demo" ? "bg-mist ring-cyan-600/40" : "bg-white ring-line"].join(" ")}
+                >
+                  <span className="block text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-cyan-700">
+                    {i + 1} · {b.time}
+                  </span>
+                  <span className="mt-1 block font-semibold text-ink">{b.name}</span>
+                  <span className="mt-1 block text-[0.9rem] leading-snug text-ink-2">{b.what}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-3 text-[0.9rem] text-ink-3">{creatorBestPractices.beatsNote}</p>
+          </Reveal>
+
+          <Reveal delay={60}>
+            <h3 className="mt-12 font-semibold text-ink">{creatorBestPractices.ideasTitle}</h3>
+            <p className="mt-2 max-w-3xl text-[0.95rem] leading-relaxed text-ink-2">{creatorBestPractices.ideasLead}</p>
+            <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+              {creatorBestPractices.ideas.map((idea) => (
+                <li key={idea.name}>
+                  <a
+                    href={idea.href}
+                    className="group flex h-full flex-col rounded-2xl bg-tint p-5 ring-1 ring-line transition-colors hover:bg-mist"
+                  >
+                    <span className="flex items-center justify-between gap-3 font-semibold text-ink group-hover:text-cyan-700">
+                      {idea.name}
+                      <span aria-hidden="true" className="text-cyan-700">→</span>
+                    </span>
+                    <span className="mt-1.5 text-[0.95rem] leading-relaxed text-ink-2">{idea.about}</span>
+                    <span className="mt-2 text-[0.85rem] text-ink-3">Best for: {idea.bestFor}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 max-w-3xl rounded-xl border-l-4 border-leaf-500 bg-tint p-4">
+              <p className="font-semibold text-ink">{creatorBestPractices.creative.title}</p>
+              <p className="mt-1.5 text-[0.95rem] leading-relaxed text-ink-2">{creatorBestPractices.creative.body}</p>
+            </div>
+          </Reveal>
+
+          <Reveal delay={60}>
+            <h3 className="mt-12 font-semibold text-ink">{creatorBestPractices.mustHavesTitle}</h3>
+            <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-2">{creatorBestPractices.mustHavesLead}</p>
+            <ol className="mt-4 grid gap-4 sm:grid-cols-2">
+              {creatorBestPractices.mustHaves.map((m, i) => (
+                <li key={m.title} className="flex items-start gap-3 rounded-2xl bg-tint p-5 ring-1 ring-line">
+                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-leaf-500 text-[0.85rem] font-bold text-deep">
+                    {i + 1}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-semibold text-ink">{m.title}</span>
+                    <span className="mt-1 block text-[0.95rem] leading-relaxed text-ink-2">
+                      {m.body}
+                      {m.link ? (
+                        <>
+                          {" "}
+                          <a
+                            href={m.link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-semibold text-cyan-700 underline decoration-cyan-700/30 underline-offset-4 hover:decoration-cyan-700"
+                          >
+                            {m.link.label}
+                          </a>
+                        </>
+                      ) : null}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+
+          <div className="mt-12 divide-y divide-line border-y border-line">
+            <details id="caption" className="group faq-item scroll-mt-24">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left transition-colors duration-200 hover:text-cyan-700 [&::-webkit-details-marker]:hidden">
+                <span className="text-[1.02rem] font-semibold leading-snug text-ink">{creatorBestPractices.captionTitle}</span>
+                <Chevron />
+              </summary>
+              <div className="pb-8">
+                <p className="text-[0.95rem] leading-relaxed text-ink-2">{creatorBestPractices.captionLead}</p>
+                <div className="mt-4 grid gap-4 lg:grid-cols-2">
+                  <div className="rounded-2xl bg-tint p-5 ring-1 ring-line">
+                    <p className="text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-cyan-700">Caption</p>
+                    <p className="mt-2 whitespace-pre-line text-[0.95rem] leading-relaxed text-ink">{creatorBestPractices.caption}</p>
+                  </div>
+                  <div className="rounded-2xl bg-tint p-5 ring-1 ring-line">
+                    <p className="text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-cyan-700">Pinned comment</p>
+                    <p className="mt-2 text-[0.95rem] leading-relaxed text-ink">{creatorBestPractices.pinned}</p>
+                  </div>
+                </div>
+                <ul className="mt-4 space-y-2 text-[0.95rem] leading-relaxed text-ink-2">
+                  {creatorBestPractices.captionNotes.map((n) => (
+                    <li key={n.strong}>
+                      <span className="font-semibold text-ink">{n.strong}</span> {n.rest}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+
+            <details id="filming-tips" className="group faq-item scroll-mt-24">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left transition-colors duration-200 hover:text-cyan-700 [&::-webkit-details-marker]:hidden">
+                <span className="text-[1.02rem] font-semibold leading-snug text-ink">{creatorBestPractices.filmingTitle}</span>
+                <Chevron />
+              </summary>
+              <div className="pb-8">
+                <ul className="max-w-3xl space-y-2.5 text-[0.95rem] leading-relaxed text-ink-2">
+                  {creatorBestPractices.filming.map((t) => (
+                    <li key={t.strong} className="flex items-start gap-2.5">
+                      <span aria-hidden="true" className="mt-2 inline-block size-1.5 shrink-0 rounded-full bg-cyan-600" />
+                      <span>
+                        <span className="font-semibold text-ink">{t.strong}</span> {t.rest}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-6 grid gap-6 rounded-2xl bg-tint p-6 sm:grid-cols-2">
+                  <div>
+                    <h4 className="flex items-center gap-2 text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-ink-2">
+                      <span className="inline-flex size-5 items-center justify-center rounded-full bg-leaf-500 text-deep">
+                        <Check size={12} />
+                      </span>
+                      Do
+                    </h4>
+                    <ul className="mt-3 space-y-2 text-[0.93rem] leading-relaxed text-ink-2">
+                      {creatorBestPractices.dos.map((x) => (
+                        <li key={x}>{x}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="flex items-center gap-2 text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-ink-2">
+                      <span className="inline-flex size-5 items-center justify-center rounded-full bg-ink-3/20 text-ink-2">
+                        <Close size={11} />
+                      </span>
+                      {"Don’t"}
+                    </h4>
+                    <ul className="mt-3 space-y-2 text-[0.93rem] leading-relaxed text-ink-2">
+                      {creatorBestPractices.donts.map((x) => (
+                        <li key={x}>{x}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
         </div>
       </section>
 
@@ -453,7 +552,7 @@ export default function CreatorsPage() {
                 Find your niche.
               </h2>
               <p className="mt-5 text-[length:var(--text-lead)] leading-relaxed text-ink-2">
-                Angles, hooks and formats written for each audience. The compliance rules above
+                Angles, hooks and formats written for each audience. The compliance rules below
                 apply to all of them.
               </p>
             </div>
@@ -554,6 +653,219 @@ export default function CreatorsPage() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ---------------- video guide ---------------- */}
+      {/* One block per idea (#smart-goals, #macro-tracker): the YouTube how-to video,
+          where to find it in the app, video ideas and a sample script. Videos load
+          from youtube-nocookie.com, which sets no cookies until someone presses play. */}
+      <section id="video-guide" aria-labelledby="video-guide-heading" className="scroll-mt-[2.25rem] lg:scroll-mt-0 bg-tint py-20 sm:py-24">
+        <div className="shell">
+          <Reveal>
+            <div className="max-w-2xl">
+              <SectionKicker>{creatorVideoGuide.kicker}</SectionKicker>
+              <h2 id="video-guide-heading" className="mt-3 text-[length:var(--text-h2)] text-ink">
+                {creatorVideoGuide.title}
+              </h2>
+              <p className="mt-5 text-[length:var(--text-lead)] leading-relaxed text-ink-2">{creatorVideoGuide.lead}</p>
+            </div>
+          </Reveal>
+
+          {creatorVideoGuide.guides.map((g) => (
+            <article
+              key={g.id}
+              id={g.id}
+              aria-labelledby={`${g.id}-heading`}
+              className="mt-12 scroll-mt-24 rounded-3xl bg-white p-6 ring-1 ring-line sm:p-8"
+            >
+              <h3 id={`${g.id}-heading`} className="text-[1.5rem] font-bold leading-snug text-ink">
+                {g.name}
+              </h3>
+              <p className="mt-2 max-w-3xl leading-relaxed text-ink-2">{g.intro}</p>
+
+              <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+                <div>
+                  <h4 className="font-semibold text-ink">{g.video.heading}</h4>
+                  <div className="mt-3 overflow-hidden rounded-2xl bg-ink ring-1 ring-line">
+                    <iframe
+                      src={`https://www.youtube-nocookie.com/embed/${g.video.youtubeId}?rel=0`}
+                      title={g.video.title}
+                      loading="lazy"
+                      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      allowFullScreen
+                      className="block aspect-video w-full"
+                    />
+                  </div>
+                  <p className="mt-3 text-[0.9rem] leading-relaxed text-ink-2">
+                    {g.video.note}{" "}
+                    <a
+                      href={g.video.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-cyan-700 underline decoration-cyan-700/30 underline-offset-4 hover:decoration-cyan-700"
+                    >
+                      Watch on YouTube
+                    </a>
+                  </p>
+                </div>
+
+                <div className="space-y-5">
+                  <p className="rounded-xl border-l-4 border-cyan-600 bg-mist p-4 text-[0.95rem] leading-relaxed text-ink-2">
+                    <span className="font-semibold text-ink">{g.path.strong}</span> {g.path.rest}
+                  </p>
+                  {g.ways ? (
+                    <div>
+                      <h4 className="font-semibold text-ink">{g.ways.title}</h4>
+                      <ul className="mt-3 space-y-3">
+                        {g.ways.rows.map((w) => (
+                          <li key={w.way} className="rounded-2xl bg-tint p-4 ring-1 ring-line">
+                            <p className="font-semibold text-ink">{w.way}</p>
+                            <p className="mt-1 text-[0.92rem] leading-relaxed text-ink-2">
+                              <span className="font-semibold text-ink">Use it when:</span> {w.when}
+                            </p>
+                            <p className="mt-1 text-[0.92rem] leading-relaxed text-ink-2">
+                              <span className="font-semibold text-ink">Good to film with:</span> {w.film}
+                            </p>
+                            <p className="mt-1 text-[0.92rem] leading-relaxed text-ink-2">
+                              <span className="font-semibold text-ink">Tip:</span> {w.tip}
+                            </p>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="mt-3 text-[0.92rem] font-medium leading-relaxed text-ink-2">{g.ways.rule}</p>
+                    </div>
+                  ) : null}
+                </div>
+              </div>
+
+              <h4 className="mt-10 font-semibold text-ink">Video ideas</h4>
+              <p className="mt-2 max-w-3xl text-[0.95rem] leading-relaxed text-ink-2">{g.ideasLead}</p>
+              <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {g.ideas.map((idea) => (
+                  <li key={idea.name} className="flex flex-col rounded-2xl bg-tint p-5 ring-1 ring-line">
+                    <span className="font-semibold text-ink">{idea.name}</span>
+                    <span className="mt-2 text-[0.95rem] font-medium italic leading-snug text-cyan-700">{idea.hook}</span>
+                    <span className="mt-2 text-[0.92rem] leading-relaxed text-ink-2">{idea.show}</span>
+                    <span className="mt-3 text-[0.85rem] text-ink-3">Best for: {idea.bestFor}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <details id={`${g.id}-script`} className="group faq-item mt-8 scroll-mt-24 border-t border-line">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left transition-colors duration-200 hover:text-cyan-700 [&::-webkit-details-marker]:hidden">
+                  <span className="min-w-0">
+                    <span className="block font-semibold text-ink">Sample script</span>
+                    <span className="mt-1 block text-[0.9rem] leading-snug text-ink-2">{g.script.lead}</span>
+                  </span>
+                  <Chevron />
+                </summary>
+                <ol className="space-y-3 pb-6">
+                  {g.script.rows.map((r) => (
+                    <li key={r.beat} className="rounded-2xl bg-tint p-4 ring-1 ring-line">
+                      <p className="text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-cyan-700">
+                        {r.beat} · {r.time}
+                      </p>
+                      <dl className="mt-2 grid gap-2 text-[0.92rem] leading-relaxed sm:grid-cols-3 sm:gap-4">
+                        <div>
+                          <dt className="font-semibold text-ink">Viewers see</dt>
+                          <dd className="text-ink-2">{r.see}</dd>
+                        </div>
+                        <div>
+                          <dt className="font-semibold text-ink">On-screen text</dt>
+                          <dd className="text-ink-2">{r.text}</dd>
+                        </div>
+                        <div>
+                          <dt className="font-semibold text-ink">You say</dt>
+                          <dd className="text-ink-2">{r.say}</dd>
+                        </div>
+                      </dl>
+                    </li>
+                  ))}
+                </ol>
+                {g.script.note ? <p className="pb-6 text-[0.9rem] leading-relaxed text-ink-3">{g.script.note}</p> : null}
+              </details>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ---------------- compliance ---------------- */}
+      {/* On the deep bed so it reads as the serious part of the page rather than
+          one more card grid. This is the section with legal consequences, and it
+          is the one section that does NOT hide its content behind a click. */}
+      <section
+        id="compliance"
+        aria-labelledby="compliance-heading"
+        className="grain scroll-mt-[2.25rem] lg:scroll-mt-0 bg-deep py-20 text-white sm:py-24"
+      >
+        <div className="shell">
+          <Reveal>
+            <div className="max-w-2xl">
+              <p className="text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-aqua-300">
+                Compliance
+              </p>
+              <h2 id="compliance-heading" className="mt-3 text-[length:var(--text-h2)]">
+                {creatorCompliance.title}
+              </h2>
+              <p className="mt-5 text-[length:var(--text-lead)] leading-relaxed text-white/75">
+                {creatorCompliance.lead}
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            <Reveal delay={60}>
+              <div className="h-full rounded-2xl bg-white/6 p-7 ring-1 ring-white/12">
+                <h3 className="flex items-center gap-2.5 font-semibold">
+                  <span className="inline-flex size-6 items-center justify-center rounded-full bg-leaf-500 text-deep">
+                    <Check size={14} />
+                  </span>
+                  Required on every post
+                </h3>
+                <ul className="mt-5 space-y-3">
+                  {creatorCompliance.required.map((rule) => (
+                    <li key={rule} className="flex items-start gap-3 text-[0.95rem] leading-relaxed">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 inline-block size-1.5 shrink-0 rounded-full bg-leaf-500"
+                      />
+                      <span className="text-white/85">{rule}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+
+            <Reveal delay={120}>
+              <div className="h-full rounded-2xl bg-white/6 p-7 ring-1 ring-white/12">
+                <h3 className="flex items-center gap-2.5 font-semibold">
+                  <span className="inline-flex size-6 items-center justify-center rounded-full bg-white/20 text-white">
+                    <Close size={13} />
+                  </span>
+                  Never allowed
+                </h3>
+                <ul className="mt-5 space-y-3">
+                  {creatorCompliance.prohibited.map((rule) => (
+                    <li key={rule} className="flex items-start gap-3 text-[0.95rem] leading-relaxed">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 inline-block size-1.5 shrink-0 rounded-full bg-white/45"
+                      />
+                      <span className="text-white/85">{rule}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          </div>
+
+          <Reveal delay={160}>
+            <p className="mt-8 max-w-3xl text-[0.95rem] leading-relaxed text-white/70">
+              {creatorCompliance.approval}
+            </p>
+          </Reveal>
         </div>
       </section>
 
