@@ -39,14 +39,22 @@ import { links, supportEmail as partnersEmail } from "@/lib/config";
  */
 
 const SECTIONS = [
-  { id: "what-you-get", label: "How it works" },
-  { id: "product", label: "Product" },
-  { id: "best-practice", label: "Best practice" },
-  { id: "compliance", label: "Compliance" },
-  { id: "segments", label: "Segments" },
-  { id: "onboarding", label: "Onboarding" },
-  { id: "contact", label: "Contact" },
+  { id: "what-you-get", label: "How it works", sub: false },
+  { id: "product", label: "Product", sub: false },
+  { id: "content-guide", label: "Content guide", sub: false },
+  // The Content guide's parts, shown indented under it with no number.
+  { id: "best-practices", label: "Best practices", sub: true },
+  { id: "segments", label: "Segments", sub: true },
+  { id: "video-guide", label: "Video guide", sub: true },
+  { id: "compliance", label: "Compliance", sub: true },
+  { id: "onboarding", label: "Onboarding", sub: false },
+  { id: "contact", label: "Contact", sub: false },
 ] as const;
+
+/** Position among the top-level items only, so sub-items do not take a number. */
+function topIndex(i: number) {
+  return SECTIONS.slice(0, i + 1).filter((s) => !s.sub).length - 1;
+}
 
 function SectionNumber({ index, active }: { index: number; active: boolean }) {
   return (
@@ -201,7 +209,7 @@ export function CreatorNav() {
               {SECTIONS.map((section, i) => {
                 const isActive = active === section.id;
                 return (
-                  <li key={section.id}>
+                  <li key={section.id} className={section.sub ? "pl-5" : undefined}>
                     <a
                       href={`#${section.id}`}
                       aria-current={isActive ? "true" : undefined}
@@ -211,7 +219,11 @@ export function CreatorNav() {
                         isActive ? "bg-tint" : "hover:bg-mist",
                       ].join(" ")}
                     >
-                      <SectionNumber index={i} active={isActive} />
+                      {section.sub ? (
+                    <span aria-hidden="true" className="w-4 shrink-0 text-center text-[0.72rem] text-ink-3">–</span>
+                  ) : (
+                    <SectionNumber index={topIndex(i)} active={isActive} />
+                  )}
                       <span
                         className={[
                           "flex-1 text-[0.95rem] font-semibold leading-snug",
@@ -305,7 +317,7 @@ export function CreatorNav() {
               {SECTIONS.map((section, i) => {
                 const isActive = active === section.id;
                 return (
-                  <li key={section.id}>
+                  <li key={section.id} className={section.sub ? "pl-5" : undefined}>
                     <a
                       href={`#${section.id}`}
                       aria-current={isActive ? "true" : undefined}
@@ -316,7 +328,11 @@ export function CreatorNav() {
                         isActive ? "bg-tint" : "hover:bg-mist",
                       ].join(" ")}
                     >
-                      <SectionNumber index={i} active={isActive} />
+                      {section.sub ? (
+                    <span aria-hidden="true" className="w-4 shrink-0 text-center text-[0.72rem] text-ink-3">–</span>
+                  ) : (
+                    <SectionNumber index={topIndex(i)} active={isActive} />
+                  )}
                       <span
                         className={[
                           "flex-1 text-[1.05rem] font-semibold",
