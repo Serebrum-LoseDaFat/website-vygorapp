@@ -62,7 +62,7 @@ export const creatorBenefits = {
     {
       title: "10% commission: $7.19 per subscriber",
       body:
-        "Your followers get 10% off Premium with your code (VYGOR10 during the New Year 2027 campaign), so their first year costs $71.99 instead of $79.99. You earn 10% of that, $7.19 per subscriber. Vygor has a 1-week free trial, so a subscriber counts once they stay past the trial and their first payment clears. Paid monthly, once per subscriber. Refunded or cancelled subscriptions don't count.",
+        "Your followers get 10% off Premium with your code, so their first year costs $71.99 instead of $79.99. You earn 10% of that, $7.19 per subscriber. Vygor has a 1-week free trial, so a subscriber counts once they stay past the trial and their first payment clears. Paid monthly, once per subscriber. Refunded or cancelled subscriptions don't count.",
     },
     {
       title: "Free Vygor Premium",
@@ -147,94 +147,77 @@ export const creatorProduct = {
 
 /**
  * Content guide: the section that groups Best practices, Segments, Video guide
- * and Compliance. Text comes from the Vygor Creator Guide (Dec 2026). The New
- * Year 2027 details (post window, VYGOR10, "2027 resolution") are campaign
- * specific: swap them when the campaign changes.
+ * and Compliance. Best practices, Segments and Compliance are evergreen: keep
+ * campaigns out of them. Campaign-specific ideas live in creatorVideoGuide
+ * (a guide's "campaign" tag); clear or change it when the campaign ends.
  */
 export const creatorContentGuide = {
   "kicker": "Content guide",
   "title": "Everything you need to make the video.",
-  "lead": "Start with the best practices, find your niche, pick a video idea, then check the compliance rules before you post."
+  "lead": "Start with the best practices, find your niche, watch the how-to and pick a video idea, then check the compliance rules before you post."
 } as const;
 
 /** Best practices: the guide's "Start here" tab. Replaced the old 8 craft rules. */
 export const creatorBestPractices = {
   "kicker": "Best practices",
   "title": "Start here.",
-  "campaign": "Current campaign: New Year 2027",
-  "lead": "Make one 15–30 second video about Vygor AI, using one of the ideas in this guide.",
+  "lead": "What every Vygor video needs, whatever the topic and whenever you post. Read this once, then find your niche in Segments and pick an idea in the Video guide.",
   "glanceTitle": "The brief at a glance",
   "glance": [
     {
-      "label": "The idea",
-      "value": "Idea 1: turn a 2027 resolution into a SMART goal with monthly milestones. Idea 2: log any meal in seconds with the free Macro Tracker."
+      "label": "The goal",
+      "value": "Installs. Every video should make viewers want to download Vygor and start the free trial."
     },
     {
       "label": "Who’s watching",
-      "value": "Adults, mostly women 35+, busy parents, anyone restarting healthy habits in January"
+      "value": "Adults, mostly women 35+: busy parents and anyone trying to lose weight, eat better or build healthier habits without paying for a dietitian or trainer."
     },
     {
-      "label": "Post window",
-      "value": "Dec 26 – Jan 10"
+      "label": "Who we work with",
+      "value": "Creators whose niche matches ours (see Segments below) and who are natural at talking-to-camera videos."
+    },
+    {
+      "label": "What to show",
+      "value": "Any part of Vygor: the free AI Macro Tracker and Contests, or Premium’s AI Dietitian, AI Recipes and AI Trainer. Ideas are in the Video guide."
     },
     {
       "label": "Length",
-      "value": "15–30 seconds, vertical 9:16"
+      "value": "15–30 seconds, vertical 9:16. You talking to camera, plus a screen recording of the app."
     },
     {
       "label": "Call to action",
-      "value": "Download Vygor on the App Store, start the free trial, use code “VYGOR10”"
+      "value": "Download Vygor on the App Store, start the 1-week free trial and use your offer code."
     }
   ],
-  "beatsTitle": "Every video follows five beats in about 18 seconds",
+  "beatsTitle": "Every video follows five beats in 15–30 seconds",
   "beats": [
     {
       "name": "Hook",
       "time": "0–2s",
-      "what": "Overwhelmed you, a big question"
+      "what": "Stop the scroll: a bold line or a question your viewer relates to"
     },
     {
       "name": "Problem",
-      "time": "2–4s",
-      "what": "Crush the old resolution note"
+      "time": "2–5s",
+      "what": "The everyday struggle Vygor solves"
     },
     {
       "name": "Demo",
-      "time": "4–11s",
-      "what": "Set your goal in the Vygor app"
+      "time": "5–15s",
+      "what": "Show the real Vygor app doing it"
     },
     {
       "name": "Result",
-      "time": "11–14s",
-      "what": "Your plan + next milestone"
+      "time": "15–20s",
+      "what": "What you got: the plan, the macros, the answer"
     },
     {
       "name": "Payoff + CTA",
-      "time": "14–20s",
-      "what": "Confident smile, App Store + code"
+      "time": "20–30s",
+      "what": "How it feels, then App Store, free trial and your code"
     }
   ],
   "beatsNote": "The demo is the heart of it: viewers should see the real app for at least 2–3 seconds.",
-  "ideasTitle": "Pick your idea",
-  "ideasLead": "Each idea has its own guide in the Video guide below, with a how-to video, video ideas and a sample script.",
-  "ideas": [
-    {
-      "name": "SMART Goals",
-      "href": "#smart-goals",
-      "about": "Set a 2027 SMART goal with a goal date and monthly milestones",
-      "bestFor": "Wellness, lifestyle, busy parents, New Year content"
-    },
-    {
-      "name": "Macro Tracker",
-      "href": "#macro-tracker",
-      "about": "Log any meal by photo, voice, barcode or favorites, and see the macros",
-      "bestFor": "Food, recipe, meal-prep and what-I-eat-in-a-day creators"
-    }
-  ],
-  "creative": {
-    "title": "✨ These are just ideas to get you started",
-    "body": "They came off the top of our heads. You know your audience best, so be as creative as you like and make it your own: your style, your niche, your experience. The only things we ask are the six must-haves below and the do / don’t list. Everything else is up to you."
-  },
   "mustHavesTitle": "Must-haves in every video",
   "mustHavesLead": "Every video needs all six. We check these before approving a post.",
   "mustHaves": [
@@ -257,8 +240,8 @@ export const creatorBestPractices = {
       "link": null
     },
     {
-      "title": "New year code (VYGOR10)",
-      "body": "Say code “VYGOR10” or show it on screen, and add it to the caption",
+      "title": "Your offer code",
+      "body": "Say your offer code or show it on screen, and add it to the caption. Always use the code we give you.",
       "link": null
     },
     {
@@ -273,9 +256,9 @@ export const creatorBestPractices = {
     }
   ],
   "captionTitle": "Caption and pinned comment",
-  "captionLead": "Copy these and swap in your own words and code.",
-  "caption": "How I'm actually keeping my 2027 resolution 🎯 It's not willpower, it's a plan. I set mine in @vygor.app and it gives me one small milestone a month. Free trial on the App Store, code VYGOR10 📌\nWhat's your goal for 2027? 👇\n#vygorapp #ad #newyearsresolution #smartgoals #healthyhabits",
-  "pinned": "Download Vygor free on the App Store → link in bio. Use code VYGOR10 for 10% off Premium.",
+  "captionLead": "Copy these, then swap in your own words and the code we give you.",
+  "caption": "[Your hook line] 👀\nI’ve been using @vygor.app to [what it does for you]. Free trial on the App Store, code [YOUR CODE] 📌\n[A question for your viewers] 👇\n#vygorapp #ad #[your niche] #[your topic]",
+  "pinned": "Download Vygor free on the App Store → link in bio. Use code [YOUR CODE] for 10% off Premium.",
   "captionNotes": [
     {
       "strong": "Link in bio:",
@@ -314,10 +297,10 @@ export const creatorBestPractices = {
     }
   ],
   "dos": [
-    "“Set a realistic goal with a plan”",
+    "Talk about building healthy habits",
     "“About 1 lb a week” (what the app shows)",
-    "Healthy habits, your 2027 goal",
-    "“Vygor breaks it into one small goal a month”",
+    "Show the real app and how you actually use it",
+    "Share your own goals and routine",
     "Turn on TikTok’s Branded content toggle"
   ],
   "donts": [
@@ -335,18 +318,18 @@ export const creatorBestPractices = {
  */
 export const creatorVideoGuide = {
   "kicker": "Video guide",
-  "title": "Pick an idea, watch the how-to, film it.",
-  "lead": "Each idea comes with a short how-to video to watch before you record, video ideas to choose from and a sample script.",
+  "title": "Watch the how-to, then pick an idea.",
+  "lead": "Two parts: short how-to videos that show each feature tap by tap, then video ideas and sample scripts to make your own. More features (AI Recipes, AI Dietitian and more) will be added here.",
   "guides": [
     {
       "id": "smart-goals",
       "name": "SMART Goals",
-      "intro": "Show how you turned your 2027 resolution into a SMART goal with a goal date and monthly milestones in Vygor. Follow the must-haves in Best practices.",
+      "intro": "Show how you turned a resolution into a SMART goal with a goal date and monthly milestones in Vygor.",
       "video": {
         "youtubeId": "U5crX0_iT1A",
         "url": "https://youtu.be/U5crX0_iT1A",
         "title": "How to Set Your 2027 SMART Goal in Vygor AI (Step by Step)",
-        "heading": "Watch first: how to set your goal",
+        "heading": "How to set your goal",
         "note": "This 37-second video shows every tap, from opening the app to your first milestone. Watch it once before you record."
       },
       "path": {
@@ -428,22 +411,23 @@ export const creatorVideoGuide = {
             "beat": "Payoff + CTA",
             "time": "14–20s",
             "see": "You, smiling, phone in hand",
-            "text": "Vygor on the App Store · code VYGOR10",
-            "say": "“Finally a goal I can actually hit. Vygor’s free to try on the App Store, use code VYGOR10.”"
+            "text": "Vygor on the App Store · code [YOUR CODE]",
+            "say": "“Finally a goal I can actually hit. Vygor’s free to try on the App Store, use code [YOUR CODE].”"
           }
         ],
         "note": ""
-      }
+      },
+      "campaign": "Running now: New Year campaign, late December to mid-January"
     },
     {
       "id": "macro-tracker",
       "name": "Macro Tracker",
-      "intro": "Show how fast it is to log a real meal and see the calories, protein, carbs and fat. The AI Macro Tracker is free, so viewers can try it straight away. Follow the must-haves in Best practices.",
+      "intro": "Show how fast it is to log a real meal and see the calories, protein, carbs and fat. The AI Macro Tracker is free, so viewers can try it straight away.",
       "video": {
         "youtubeId": "inNE0tlL0KU",
         "url": "https://www.youtube.com/watch?v=inNE0tlL0KU",
         "title": "How to Log a Meal in Vygor AI: 4 Easy Ways (Step by Step)",
-        "heading": "Watch first: four ways to log a meal",
+        "heading": "Four ways to log a meal",
         "note": "This 45-second video shows all four ways to log a meal, and what you get back from each. Watch it once before you record."
       },
       "path": {
@@ -554,14 +538,29 @@ export const creatorVideoGuide = {
             "beat": "Payoff + CTA",
             "time": "12–15s",
             "see": "You, happy, phone in hand",
-            "text": "Free macro tracker on the App Store · code VYGOR10",
-            "say": "“The macro tracker is free on the App Store. Code VYGOR10 gets you 10% off Premium.”"
+            "text": "Free macro tracker on the App Store · code [YOUR CODE]",
+            "say": "“The macro tracker is free on the App Store. Code [YOUR CODE] gets you 10% off Premium.”"
           }
         ],
         "note": "The app shows an AI estimate. Say “about” or show “AI estimate” on screen, and adjust the portion if the photo read it slightly off."
-      }
+      },
+      "campaign": null
     }
-  ]
+  ],
+  "howTo": {
+    "id": "how-to",
+    "title": "How-to videos",
+    "lead": "Watch the one for your feature before you record, so you know every tap."
+  },
+  "ideasPart": {
+    "id": "video-ideas",
+    "title": "Video ideas",
+    "lead": "Pick the idea that fits your channel and say it in your own words. Every idea keeps the same five beats from Best practices.",
+    "creative": {
+      "title": "✨ These are just ideas to get you started",
+      "body": "They came off the top of our heads. You know your audience best, so be as creative as you like and make it your own: your style, your niche, your experience. The only things we ask are the six must-haves in Best practices and the do / don’t list. Everything else is up to you."
+    }
+  }
 } as const;
 
 /**
@@ -578,7 +577,7 @@ export const creatorCompliance = {
     "#ad and #vygorapp on every post",
     "A real person on camera: no AI avatars or AI voices",
     "During the trial: written approval on the video and caption before publishing",
-    "Your own offer code and tracking link in every post (for the New Year 2027 campaign: code VYGOR10 plus your personal App Store link)",
+    "The offer code and tracking link we give you, in every post",
     "An honest, first-person account of using the app",
   ],
   prohibited: [
