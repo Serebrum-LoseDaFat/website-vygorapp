@@ -361,12 +361,7 @@ export default function CreatorsPage() {
         <div className="shell">
           <Reveal>
             <div className="max-w-2xl">
-              <div className="flex flex-wrap items-center gap-3">
-                <SectionKicker>{creatorBestPractices.kicker}</SectionKicker>
-                <span className="rounded-full bg-leaf-500 px-3 py-1 text-[0.75rem] font-bold text-deep">
-                  {creatorBestPractices.campaign}
-                </span>
-              </div>
+              <SectionKicker>{creatorBestPractices.kicker}</SectionKicker>
               <h2 id="best-practices-heading" className="mt-3 text-[length:var(--text-h2)] text-ink">
                 {creatorBestPractices.title}
               </h2>
@@ -376,7 +371,7 @@ export default function CreatorsPage() {
 
           <Reveal delay={60}>
             <h3 className="mt-12 font-semibold text-ink">{creatorBestPractices.glanceTitle}</h3>
-            <dl className="mt-4 grid gap-4 sm:grid-cols-2">
+            <dl className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {creatorBestPractices.glance.map((g) => (
                 <div key={g.label} className="rounded-2xl bg-tint p-5 ring-1 ring-line">
                   <dt className="text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-cyan-700">{g.label}</dt>
@@ -405,31 +400,6 @@ export default function CreatorsPage() {
             <p className="mt-3 text-[0.9rem] text-ink-3">{creatorBestPractices.beatsNote}</p>
           </Reveal>
 
-          <Reveal delay={60}>
-            <h3 className="mt-12 font-semibold text-ink">{creatorBestPractices.ideasTitle}</h3>
-            <p className="mt-2 max-w-3xl text-[0.95rem] leading-relaxed text-ink-2">{creatorBestPractices.ideasLead}</p>
-            <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-              {creatorBestPractices.ideas.map((idea) => (
-                <li key={idea.name}>
-                  <a
-                    href={idea.href}
-                    className="group flex h-full flex-col rounded-2xl bg-tint p-5 ring-1 ring-line transition-colors hover:bg-mist"
-                  >
-                    <span className="flex items-center justify-between gap-3 font-semibold text-ink group-hover:text-cyan-700">
-                      {idea.name}
-                      <span aria-hidden="true" className="text-cyan-700">→</span>
-                    </span>
-                    <span className="mt-1.5 text-[0.95rem] leading-relaxed text-ink-2">{idea.about}</span>
-                    <span className="mt-2 text-[0.85rem] text-ink-3">Best for: {idea.bestFor}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6 max-w-3xl rounded-xl border-l-4 border-leaf-500 bg-tint p-4">
-              <p className="font-semibold text-ink">{creatorBestPractices.creative.title}</p>
-              <p className="mt-1.5 text-[0.95rem] leading-relaxed text-ink-2">{creatorBestPractices.creative.body}</p>
-            </div>
-          </Reveal>
 
           <Reveal delay={60}>
             <h3 className="mt-12 font-semibold text-ink">{creatorBestPractices.mustHavesTitle}</h3>
@@ -657,9 +627,9 @@ export default function CreatorsPage() {
       </section>
 
       {/* ---------------- video guide ---------------- */}
-      {/* One block per idea (#smart-goals, #macro-tracker): the YouTube how-to video,
-          where to find it in the app, video ideas and a sample script. Videos load
-          from youtube-nocookie.com, which sets no cookies until someone presses play. */}
+      {/* Two parts: How-to videos (#how-to), then Video ideas (#video-ideas) with one
+          block per feature (#smart-goals, #macro-tracker). A guide's "campaign" tag
+          marks a time-limited campaign idea. Videos load from youtube-nocookie.com. */}
       <section id="video-guide" aria-labelledby="video-guide-heading" className="scroll-mt-[2.25rem] lg:scroll-mt-0 bg-tint py-20 sm:py-24">
         <div className="shell">
           <Reveal>
@@ -672,22 +642,25 @@ export default function CreatorsPage() {
             </div>
           </Reveal>
 
-          {creatorVideoGuide.guides.map((g) => (
-            <article
-              key={g.id}
-              id={g.id}
-              aria-labelledby={`${g.id}-heading`}
-              className="mt-12 scroll-mt-24 rounded-3xl bg-white p-6 ring-1 ring-line sm:p-8"
-            >
-              <h3 id={`${g.id}-heading`} className="text-[1.5rem] font-bold leading-snug text-ink">
-                {g.name}
-              </h3>
-              <p className="mt-2 max-w-3xl leading-relaxed text-ink-2">{g.intro}</p>
-
-              <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-                <div>
-                  <h4 className="font-semibold text-ink">{g.video.heading}</h4>
-                  <div className="mt-3 overflow-hidden rounded-2xl bg-ink ring-1 ring-line">
+          {/* Part 1: how-to videos */}
+          <div id={creatorVideoGuide.howTo.id} className="mt-14 scroll-mt-24">
+            <h3 className="flex items-center gap-3 text-[1.5rem] font-bold leading-snug text-ink">
+              <span className="inline-flex size-8 items-center justify-center rounded-full bg-deep text-[0.9rem] text-white">1</span>
+              {creatorVideoGuide.howTo.title}
+            </h3>
+            <p className="mt-2 max-w-3xl leading-relaxed text-ink-2">{creatorVideoGuide.howTo.lead}</p>
+            <div className="mt-6 grid items-start gap-6 lg:grid-cols-2">
+              {creatorVideoGuide.guides.map((g) => (
+                <article
+                  key={g.id}
+                  id={`${g.id}-video`}
+                  aria-labelledby={`${g.id}-video-heading`}
+                  className="scroll-mt-24 rounded-3xl bg-white p-5 ring-1 ring-line sm:p-6"
+                >
+                  <h4 id={`${g.id}-video-heading`} className="text-[1.15rem] font-bold text-ink">
+                    {g.name}: <span className="font-semibold text-ink-2">{g.video.heading}</span>
+                  </h4>
+                  <div className="mt-4 overflow-hidden rounded-2xl bg-ink ring-1 ring-line">
                     <iframe
                       src={`https://www.youtube-nocookie.com/embed/${g.video.youtubeId}?rel=0`}
                       title={g.video.title}
@@ -709,16 +682,16 @@ export default function CreatorsPage() {
                       Watch on YouTube
                     </a>
                   </p>
-                </div>
-
-                <div className="space-y-5">
-                  <p className="rounded-xl border-l-4 border-cyan-600 bg-mist p-4 text-[0.95rem] leading-relaxed text-ink-2">
+                  <p className="mt-4 rounded-xl border-l-4 border-cyan-600 bg-mist p-4 text-[0.92rem] leading-relaxed text-ink-2">
                     <span className="font-semibold text-ink">{g.path.strong}</span> {g.path.rest}
                   </p>
                   {g.ways ? (
-                    <div>
-                      <h4 className="font-semibold text-ink">{g.ways.title}</h4>
-                      <ul className="mt-3 space-y-3">
+                    <details className="group faq-item mt-4 border-t border-line">
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-left transition-colors duration-200 hover:text-cyan-700 [&::-webkit-details-marker]:hidden">
+                        <span className="font-semibold text-ink">{g.ways.title}</span>
+                        <Chevron />
+                      </summary>
+                      <ul className="space-y-3 pb-4">
                         {g.ways.rows.map((w) => (
                           <li key={w.way} className="rounded-2xl bg-tint p-4 ring-1 ring-line">
                             <p className="font-semibold text-ink">{w.way}</p>
@@ -734,60 +707,94 @@ export default function CreatorsPage() {
                           </li>
                         ))}
                       </ul>
-                      <p className="mt-3 text-[0.92rem] font-medium leading-relaxed text-ink-2">{g.ways.rule}</p>
-                    </div>
+                      <p className="pb-4 text-[0.92rem] font-medium leading-relaxed text-ink-2">{g.ways.rule}</p>
+                    </details>
+                  ) : null}
+                </article>
+              ))}
+            </div>
+          </div>
+
+          {/* Part 2: video ideas */}
+          <div id={creatorVideoGuide.ideasPart.id} className="mt-16 scroll-mt-24">
+            <h3 className="flex items-center gap-3 text-[1.5rem] font-bold leading-snug text-ink">
+              <span className="inline-flex size-8 items-center justify-center rounded-full bg-deep text-[0.9rem] text-white">2</span>
+              {creatorVideoGuide.ideasPart.title}
+            </h3>
+            <p className="mt-2 max-w-3xl leading-relaxed text-ink-2">{creatorVideoGuide.ideasPart.lead}</p>
+            <div className="mt-5 max-w-3xl rounded-xl border-l-4 border-leaf-500 bg-white p-4 ring-1 ring-line">
+              <p className="font-semibold text-ink">{creatorVideoGuide.ideasPart.creative.title}</p>
+              <p className="mt-1.5 text-[0.95rem] leading-relaxed text-ink-2">{creatorVideoGuide.ideasPart.creative.body}</p>
+            </div>
+
+            {creatorVideoGuide.guides.map((g) => (
+              <article
+                key={g.id}
+                id={g.id}
+                aria-labelledby={`${g.id}-heading`}
+                className="mt-8 scroll-mt-24 rounded-3xl bg-white p-6 ring-1 ring-line sm:p-8"
+              >
+                <div className="flex flex-wrap items-center gap-3">
+                  <h4 id={`${g.id}-heading`} className="text-[1.35rem] font-bold leading-snug text-ink">
+                    {g.name}
+                  </h4>
+                  {g.campaign ? (
+                    <span className="rounded-full bg-leaf-500 px-3 py-1 text-[0.75rem] font-bold text-deep">{g.campaign}</span>
                   ) : null}
                 </div>
-              </div>
-
-              <h4 className="mt-10 font-semibold text-ink">Video ideas</h4>
-              <p className="mt-2 max-w-3xl text-[0.95rem] leading-relaxed text-ink-2">{g.ideasLead}</p>
-              <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {g.ideas.map((idea) => (
-                  <li key={idea.name} className="flex flex-col rounded-2xl bg-tint p-5 ring-1 ring-line">
-                    <span className="font-semibold text-ink">{idea.name}</span>
-                    <span className="mt-2 text-[0.95rem] font-medium italic leading-snug text-cyan-700">{idea.hook}</span>
-                    <span className="mt-2 text-[0.92rem] leading-relaxed text-ink-2">{idea.show}</span>
-                    <span className="mt-3 text-[0.85rem] text-ink-3">Best for: {idea.bestFor}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <details id={`${g.id}-script`} className="group faq-item mt-8 scroll-mt-24 border-t border-line">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left transition-colors duration-200 hover:text-cyan-700 [&::-webkit-details-marker]:hidden">
-                  <span className="min-w-0">
-                    <span className="block font-semibold text-ink">Sample script</span>
-                    <span className="mt-1 block text-[0.9rem] leading-snug text-ink-2">{g.script.lead}</span>
-                  </span>
-                  <Chevron />
-                </summary>
-                <ol className="space-y-3 pb-6">
-                  {g.script.rows.map((r) => (
-                    <li key={r.beat} className="rounded-2xl bg-tint p-4 ring-1 ring-line">
-                      <p className="text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-cyan-700">
-                        {r.beat} · {r.time}
-                      </p>
-                      <dl className="mt-2 grid gap-2 text-[0.92rem] leading-relaxed sm:grid-cols-3 sm:gap-4">
-                        <div>
-                          <dt className="font-semibold text-ink">Viewers see</dt>
-                          <dd className="text-ink-2">{r.see}</dd>
-                        </div>
-                        <div>
-                          <dt className="font-semibold text-ink">On-screen text</dt>
-                          <dd className="text-ink-2">{r.text}</dd>
-                        </div>
-                        <div>
-                          <dt className="font-semibold text-ink">You say</dt>
-                          <dd className="text-ink-2">{r.say}</dd>
-                        </div>
-                      </dl>
+                <p className="mt-2 max-w-3xl leading-relaxed text-ink-2">
+                  {g.intro}{" "}
+                  <a href={`#${g.id}-video`} className="font-semibold text-cyan-700 underline decoration-cyan-700/30 underline-offset-4 hover:decoration-cyan-700">
+                    Watch the how-to
+                  </a>
+                </p>
+                <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {g.ideas.map((idea) => (
+                    <li key={idea.name} className="flex flex-col rounded-2xl bg-tint p-5 ring-1 ring-line">
+                      <span className="font-semibold text-ink">{idea.name}</span>
+                      <span className="mt-2 text-[0.95rem] font-medium italic leading-snug text-cyan-700">{idea.hook}</span>
+                      <span className="mt-2 text-[0.92rem] leading-relaxed text-ink-2">{idea.show}</span>
+                      <span className="mt-3 text-[0.85rem] text-ink-3">Best for: {idea.bestFor}</span>
                     </li>
                   ))}
-                </ol>
-                {g.script.note ? <p className="pb-6 text-[0.9rem] leading-relaxed text-ink-3">{g.script.note}</p> : null}
-              </details>
-            </article>
-          ))}
+                </ul>
+
+                <details id={`${g.id}-script`} className="group faq-item mt-8 scroll-mt-24 border-t border-line">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left transition-colors duration-200 hover:text-cyan-700 [&::-webkit-details-marker]:hidden">
+                    <span className="min-w-0">
+                      <span className="block font-semibold text-ink">Sample script</span>
+                      <span className="mt-1 block text-[0.9rem] leading-snug text-ink-2">{g.script.lead}</span>
+                    </span>
+                    <Chevron />
+                  </summary>
+                  <ol className="space-y-3 pb-6">
+                    {g.script.rows.map((r) => (
+                      <li key={r.beat} className="rounded-2xl bg-tint p-4 ring-1 ring-line">
+                        <p className="text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-cyan-700">
+                          {r.beat} · {r.time}
+                        </p>
+                        <dl className="mt-2 grid gap-2 text-[0.92rem] leading-relaxed sm:grid-cols-3 sm:gap-4">
+                          <div>
+                            <dt className="font-semibold text-ink">Viewers see</dt>
+                            <dd className="text-ink-2">{r.see}</dd>
+                          </div>
+                          <div>
+                            <dt className="font-semibold text-ink">On-screen text</dt>
+                            <dd className="text-ink-2">{r.text}</dd>
+                          </div>
+                          <div>
+                            <dt className="font-semibold text-ink">You say</dt>
+                            <dd className="text-ink-2">{r.say}</dd>
+                          </div>
+                        </dl>
+                      </li>
+                    ))}
+                  </ol>
+                  {g.script.note ? <p className="pb-6 text-[0.9rem] leading-relaxed text-ink-3">{g.script.note}</p> : null}
+                </details>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
