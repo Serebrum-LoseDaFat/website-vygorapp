@@ -62,7 +62,7 @@ export const creatorBenefits = {
     {
       title: "10% commission: $7.19 per subscriber",
       body:
-        "Your followers get 10% off Premium with your code, so their first year costs $71.99 instead of $79.99. You earn 10% of that, $7.19 per subscriber. Vygor has a 1-week free trial, so a subscriber counts once they stay past the trial and their first payment clears. Paid monthly, once per subscriber. Refunded or cancelled subscriptions don't count.",
+        "Your followers get 10% off Premium with your code (VYGOR10 during the New Year 2027 campaign), so their first year costs $71.99 instead of $79.99. You earn 10% of that, $7.19 per subscriber. Vygor has a 1-week free trial, so a subscriber counts once they stay past the trial and their first payment clears. Paid monthly, once per subscriber. Refunded or cancelled subscriptions don't count.",
     },
     {
       title: "Free Vygor Premium",
@@ -578,7 +578,7 @@ export const creatorCompliance = {
     "#ad and #vygorapp on every post",
     "A real person on camera: no AI avatars or AI voices",
     "During the trial: written approval on the video and caption before publishing",
-    "Your own offer code and tracking link in every post",
+    "Your own offer code and tracking link in every post (for the New Year 2027 campaign: code VYGOR10 plus your personal App Store link)",
     "An honest, first-person account of using the app",
   ],
   prohibited: [
