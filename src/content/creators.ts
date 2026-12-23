@@ -145,49 +145,424 @@ export const creatorProduct = {
   ],
 } as const;
 
-/** Craft guidance. Applies to every segment and every platform. */
-export const creatorPractices = [
-  {
-    title: "Hook in the first two seconds",
-    body:
-      "Open on a bold statement, a question, a problem, a surprising result or a strong visual. Nothing you say after second three matters if the first two did not land.",
+/**
+ * Content guide: the section that groups Best practices, Segments, Video guide
+ * and Compliance. Text comes from the Vygor Creator Guide (Dec 2026). The New
+ * Year 2027 details (post window, VYGOR10, "2027 resolution") are campaign
+ * specific: swap them when the campaign changes.
+ */
+export const creatorContentGuide = {
+  "kicker": "Content guide",
+  "title": "Everything you need to make the video.",
+  "lead": "Start with the best practices, find your niche, pick a video idea, then check the compliance rules before you post."
+} as const;
+
+/** Best practices: the guide's "Start here" tab. Replaced the old 8 craft rules. */
+export const creatorBestPractices = {
+  "kicker": "Best practices",
+  "title": "Start here.",
+  "campaign": "Current campaign: New Year 2027",
+  "lead": "Make one 15–30 second video about Vygor AI, using one of the ideas in this guide.",
+  "glanceTitle": "The brief at a glance",
+  "glance": [
+    {
+      "label": "The idea",
+      "value": "Idea 1: turn a 2027 resolution into a SMART goal with monthly milestones. Idea 2: log any meal in seconds with the free Macro Tracker."
+    },
+    {
+      "label": "Who’s watching",
+      "value": "Adults, mostly women 35+, busy parents, anyone restarting healthy habits in January"
+    },
+    {
+      "label": "Post window",
+      "value": "Dec 26 – Jan 10"
+    },
+    {
+      "label": "Length",
+      "value": "15–30 seconds, vertical 9:16"
+    },
+    {
+      "label": "Call to action",
+      "value": "Download Vygor on the App Store, start the free trial, use code “VYGOR10”"
+    }
+  ],
+  "beatsTitle": "Every video follows five beats in about 18 seconds",
+  "beats": [
+    {
+      "name": "Hook",
+      "time": "0–2s",
+      "what": "Overwhelmed you, a big question"
+    },
+    {
+      "name": "Problem",
+      "time": "2–4s",
+      "what": "Crush the old resolution note"
+    },
+    {
+      "name": "Demo",
+      "time": "4–11s",
+      "what": "Set your goal in the Vygor app"
+    },
+    {
+      "name": "Result",
+      "time": "11–14s",
+      "what": "Your plan + next milestone"
+    },
+    {
+      "name": "Payoff + CTA",
+      "time": "14–20s",
+      "what": "Confident smile, App Store + code"
+    }
+  ],
+  "beatsNote": "The demo is the heart of it: viewers should see the real app for at least 2–3 seconds.",
+  "ideasTitle": "Pick your idea",
+  "ideasLead": "Each idea has its own guide in the Video guide below, with a how-to video, video ideas and a sample script.",
+  "ideas": [
+    {
+      "name": "SMART Goals",
+      "href": "#smart-goals",
+      "about": "Set a 2027 SMART goal with a goal date and monthly milestones",
+      "bestFor": "Wellness, lifestyle, busy parents, New Year content"
+    },
+    {
+      "name": "Macro Tracker",
+      "href": "#macro-tracker",
+      "about": "Log any meal by photo, voice, barcode or favorites, and see the macros",
+      "bestFor": "Food, recipe, meal-prep and what-I-eat-in-a-day creators"
+    }
+  ],
+  "creative": {
+    "title": "✨ These are just ideas to get you started",
+    "body": "They came off the top of our heads. You know your audience best, so be as creative as you like and make it your own: your style, your niche, your experience. The only things we ask are the six must-haves below and the do / don’t list. Everything else is up to you."
   },
-  {
-    title: "One idea per video",
-    body:
-      "Build each video around a single audience problem, a single benefit and a single action. Two ideas in one video usually means neither is remembered.",
-  },
-  {
-    title: "Show, do not tell",
-    body:
-      "Get the app on screen early and let people watch it being used. Watching the macro tracker read a photo beats any sentence describing it.",
-  },
-  {
-    title: "Keep it native",
-    body:
-      "Your own voice, vertical framing, natural delivery, captions, quick pacing. Corporate polish reads as an advert and gets scrolled past.",
-  },
-  {
-    title: "End with one clear action",
-    body:
-      "Say exactly what to do next — download, try it, tap the link. An implied call to action is a missed one.",
-  },
-  {
-    title: "15 to 30 seconds, talking to camera",
-    body:
-      "Talk straight to the camera in a vertical video of 15 to 30 seconds. That's long enough for a hook, one quick demo of the app and a clear action, and short enough that people watch to the end.",
-  },
-  {
-    title: "How often to post",
-    body:
-      "Trial: 10 videos over about 2 weeks. Pick the days and times that work best for your audience and your TikTok. Monthly: 30 videos a month, about one a day.",
-  },
-  {
-    title: "Sound like yourself",
-    body:
-      "Vygor is practical, optimistic and honest, not hype-driven or clinical. Speak from your own experience, skip the superlatives, and never promise a result you cannot stand behind.",
-  },
-] as const;
+  "mustHavesTitle": "Must-haves in every video",
+  "mustHavesLead": "Every video needs all six. We check these before approving a post.",
+  "mustHaves": [
+    {
+      "title": "Caption tags",
+      "body": "Add #vygorapp #ad and tag us @vygor.app (with the dot)",
+      "link": null
+    },
+    {
+      "title": "Say “Vygor” out loud",
+      "body": "Say “Vygor” or “Vygor AI” at least once. It’s pronounced exactly like the word “vigor” (VIG-er), not “WHY-gor”.",
+      "link": {
+        "label": "Hear it here",
+        "href": "https://www.google.com/search?q=how+to+pronounce+vigor"
+      }
+    },
+    {
+      "title": "Free trial or App Store",
+      "body": "Mention “free trial” or “App Store” near the end",
+      "link": null
+    },
+    {
+      "title": "New year code (VYGOR10)",
+      "body": "Say code “VYGOR10” or show it on screen, and add it to the caption",
+      "link": null
+    },
+    {
+      "title": "Show the app",
+      "body": "Keep the Vygor app on screen for at least 2–3 seconds",
+      "link": null
+    },
+    {
+      "title": "No weight-loss numbers",
+      "body": "No “I lost X lbs” or similar claims. Talking about your goals is totally fine",
+      "link": null
+    }
+  ],
+  "captionTitle": "Caption and pinned comment",
+  "captionLead": "Copy these and swap in your own words and code.",
+  "caption": "How I'm actually keeping my 2027 resolution 🎯 It's not willpower, it's a plan. I set mine in @vygor.app and it gives me one small milestone a month. Free trial on the App Store, code VYGOR10 📌\nWhat's your goal for 2027? 👇\n#vygorapp #ad #newyearsresolution #smartgoals #healthyhabits",
+  "pinned": "Download Vygor free on the App Store → link in bio. Use code VYGOR10 for 10% off Premium.",
+  "captionNotes": [
+    {
+      "strong": "Link in bio:",
+      "rest": "use the App Store link we send you. It carries your name so we can count the installs you drive."
+    },
+    {
+      "strong": "What the code gives:",
+      "rest": "10% off Vygor AI Premium yearly ($71.99 instead of $79.99 for the first year, after the free week). New subscribers only."
+    }
+  ],
+  "filmingTitle": "Filming tips",
+  "filming": [
+    {
+      "strong": "Film you and your screen.",
+      "rest": "Face shots for the hook, problem and payoff; a screen recording for the demo."
+    },
+    {
+      "strong": "Turn off HDR before recording",
+      "rest": "(Settings → Camera). HDR screen recordings look dark and grey once posted."
+    },
+    {
+      "strong": "Do Not Disturb on,",
+      "rest": "so no notifications show up."
+    },
+    {
+      "strong": "Cut the waiting.",
+      "rest": "Trim loading screens; every tap should move the story forward."
+    },
+    {
+      "strong": "Text in the middle of the frame,",
+      "rest": "clear of TikTok’s buttons and caption area."
+    },
+    {
+      "strong": "Real reactions,",
+      "rest": "natural light, eye level."
+    }
+  ],
+  "dos": [
+    "“Set a realistic goal with a plan”",
+    "“About 1 lb a week” (what the app shows)",
+    "Healthy habits, your 2027 goal",
+    "“Vygor breaks it into one small goal a month”",
+    "Turn on TikTok’s Branded content toggle"
+  ],
+  "donts": [
+    "“Lose 10 lb fast” or “in 30 days”",
+    "“I lost X lbs” or any results claim",
+    "Before-and-after photos or body comparisons",
+    "“No effort needed” or guarantees",
+    "Medical advice"
+  ]
+} as const;
+
+/**
+ * Video guide: one block per idea, each with its YouTube how-to video, video
+ * ideas and a sample script. Links: /creators#smart-goals, /creators#macro-tracker.
+ */
+export const creatorVideoGuide = {
+  "kicker": "Video guide",
+  "title": "Pick an idea, watch the how-to, film it.",
+  "lead": "Each idea comes with a short how-to video to watch before you record, video ideas to choose from and a sample script.",
+  "guides": [
+    {
+      "id": "smart-goals",
+      "name": "SMART Goals",
+      "intro": "Show how you turned your 2027 resolution into a SMART goal with a goal date and monthly milestones in Vygor. Follow the must-haves in Best practices.",
+      "video": {
+        "youtubeId": "U5crX0_iT1A",
+        "url": "https://youtu.be/U5crX0_iT1A",
+        "title": "How to Set Your 2027 SMART Goal in Vygor AI (Step by Step)",
+        "heading": "Watch first: how to set your goal",
+        "note": "This 37-second video shows every tap, from opening the app to your first milestone. Watch it once before you record."
+      },
+      "path": {
+        "strong": "The path in one line:",
+        "rest": "Home → Goals & Progress → Goals tab → Set goal weight → current and goal weight → activity level → macro style → Continue → Save my Metabolic Baseline."
+      },
+      "ways": null,
+      "ideasLead": "Pick the one that fits your channel and say it in your own words. Every idea keeps the same five beats.",
+      "ideas": [
+        {
+          "name": "Same resolution, every year",
+          "hook": "“Why does my resolution fail every single year?”",
+          "show": "Last year’s note crumpled, then your goal set in Vygor and your next milestone",
+          "bestFor": "Wellness and lifestyle creators"
+        },
+        {
+          "name": "Resolution vs. plan",
+          "hook": "“This is a wish. This is a plan.”",
+          "show": "Split screen: a sticky note saying “get healthy” next to your Vygor plan with a goal date and milestone",
+          "bestFor": "Habit and self-improvement creators"
+        },
+        {
+          "name": "Set it with me in 60 seconds",
+          "hook": "“Setting my 2027 goal, start to finish”",
+          "show": "A sped-up screen recording of the whole setup, talking over it",
+          "bestFor": "Tech, data and quantified-self creators"
+        },
+        {
+          "name": "Busy-mom January reset",
+          "hook": "“No time for a big resolution? Same.”",
+          "show": "Setting your goal during nap time or school pickup; picking your activity level honestly",
+          "bestFor": "Busy parents"
+        },
+        {
+          "name": "Meal prep + milestone",
+          "hook": "“Sunday prep for my first 2027 milestone”",
+          "show": "Your Sunday prep, then the Daily Snapshot with your next milestone",
+          "bestFor": "Meal-prep creators"
+        },
+        {
+          "name": "Week 1 check-in (follow-up)",
+          "hook": "“One week into my 2027 goal”",
+          "show": "Your Daily Snapshot and milestone ring after a week of tracking",
+          "bestFor": "Anyone posting a part 2"
+        }
+      ],
+      "script": {
+        "lead": "The “Same resolution, every year” idea, beat by beat. About 18 seconds.",
+        "rows": [
+          {
+            "beat": "Hook",
+            "time": "0–2s",
+            "see": "You, facing the camera, overwhelmed",
+            "text": "Why your resolution fails every year",
+            "say": "“Why does my resolution fail every single year?”"
+          },
+          {
+            "beat": "Problem",
+            "time": "2–4s",
+            "see": "You crumple a “2027 resolution” sticky note",
+            "text": "It’s not willpower. The goal’s too big.",
+            "say": "“It’s not willpower. The goal is just too big.”"
+          },
+          {
+            "beat": "Demo",
+            "time": "4–11s",
+            "see": "Screen recording: setting your goal in Vygor",
+            "text": "Pick a number · track it · a real date",
+            "say": "“So I made it SMART in Vygor AI…”"
+          },
+          {
+            "beat": "Result",
+            "time": "11–14s",
+            "see": "Your plan and next milestone, held still",
+            "text": "One small goal a month",
+            "say": "“…and it breaks it into one small goal a month.”"
+          },
+          {
+            "beat": "Payoff + CTA",
+            "time": "14–20s",
+            "see": "You, smiling, phone in hand",
+            "text": "Vygor on the App Store · code VYGOR10",
+            "say": "“Finally a goal I can actually hit. Vygor’s free to try on the App Store, use code VYGOR10.”"
+          }
+        ],
+        "note": ""
+      }
+    },
+    {
+      "id": "macro-tracker",
+      "name": "Macro Tracker",
+      "intro": "Show how fast it is to log a real meal and see the calories, protein, carbs and fat. The AI Macro Tracker is free, so viewers can try it straight away. Follow the must-haves in Best practices.",
+      "video": {
+        "youtubeId": "inNE0tlL0KU",
+        "url": "https://www.youtube.com/watch?v=inNE0tlL0KU",
+        "title": "How to Log a Meal in Vygor AI: 4 Easy Ways (Step by Step)",
+        "heading": "Watch first: four ways to log a meal",
+        "note": "This 45-second video shows all four ways to log a meal, and what you get back from each. Watch it once before you record."
+      },
+      "path": {
+        "strong": "Where it is:",
+        "rest": "Home → scroll to the Macro Tracker card. Pick the way that suits the meal."
+      },
+      "ways": {
+        "title": "Four ways to log a meal",
+        "rows": [
+          {
+            "way": "1. Photo (Scan with Camera or Upload)",
+            "when": "You can clearly see each ingredient",
+            "film": "Salmon bowl, salad, eggs and toast, fruit plate",
+            "tip": "Shoot from above in good light, whole plate in frame; check portions before saving"
+          },
+          {
+            "way": "2. Describe it (type or tap the mic)",
+            "when": "Ingredients are mixed, hidden or homemade",
+            "film": "Curry and rice, soup, smoothie, sandwich, restaurant meal",
+            "tip": "Say how much and how it was cooked, e.g. “1 cup chicken curry, ½ cup rice, 1 naan”"
+          },
+          {
+            "way": "3. Barcode",
+            "when": "Packaged food with a label",
+            "film": "Protein bar, yogurt cup, cereal, frozen meal",
+            "tip": "After the scan, set how much you ate, e.g. half the bag"
+          },
+          {
+            "way": "4. Recent & Favorites",
+            "when": "You’ve logged it before",
+            "film": "Your usual breakfast or coffee",
+            "tip": "Star a meal once, then log it every morning in one tap"
+          }
+        ],
+        "rule": "Quick rule: see what’s on the plate → Photo. Mixed or hidden → Describe it. In a package → Barcode. Logged it before → Recent / Favorites."
+      },
+      "ideasLead": "Pick the one that fits your channel and say it in your own words. Every idea keeps the same five beats.",
+      "ideas": [
+        {
+          "name": "Guess the protein",
+          "hook": "“Guess the protein in this plate 👇”",
+          "show": "Your plate, a pause for guesses, then a photo scan reveals the numbers",
+          "bestFor": "Food and recipe creators"
+        },
+        {
+          "name": "One day, four ways to log",
+          "hook": "“I logged a whole day without typing a single number”",
+          "show": "Breakfast from Favorites, lunch by photo, a homemade dinner by voice, a snack by barcode",
+          "bestFor": "What-I-eat-in-a-day creators"
+        },
+        {
+          "name": "Homemade dinner, logged by voice",
+          "hook": "“How do you log a curry? Just say it.”",
+          "show": "Tap the mic, say what’s on the plate and how it was cooked, see the breakdown",
+          "bestFor": "Home cooks, family dinner creators"
+        },
+        {
+          "name": "Grocery haul, scanned",
+          "hook": "“Scanning my grocery haul as I unpack”",
+          "show": "Barcode scans as items come out of the bag",
+          "bestFor": "Grocery haul and budget creators"
+        },
+        {
+          "name": "Meal prep, logged once",
+          "hook": "“Prep once, log all week in one tap”",
+          "show": "Batch-cooked meals logged and starred, then logged again from Favorites on a weekday",
+          "bestFor": "Meal-prep creators"
+        },
+        {
+          "name": "Restaurant check",
+          "hook": "“What’s actually in my restaurant order?”",
+          "show": "Describe or photograph the meal at the table, then the macros",
+          "bestFor": "Lifestyle and foodie creators"
+        }
+      ],
+      "script": {
+        "lead": "The “Guess the protein” idea, beat by beat. About 15 seconds.",
+        "rows": [
+          {
+            "beat": "Hook",
+            "time": "0–2s",
+            "see": "Your plate from above, finished and good-looking",
+            "text": "Guess the protein 👇",
+            "say": "“Guess how much protein is on this plate.”"
+          },
+          {
+            "beat": "Problem",
+            "time": "2–4s",
+            "see": "You shrug at the plate",
+            "text": "Eyeballing portions? Most of us guess wrong.",
+            "say": "“I always used to just guess.”"
+          },
+          {
+            "beat": "Demo",
+            "time": "4–9s",
+            "see": "Screen recording: Scan with Camera → the meal card fills in",
+            "text": "Photo → macros in seconds",
+            "say": "“Now I snap it in Vygor AI…”"
+          },
+          {
+            "beat": "Result",
+            "time": "9–12s",
+            "see": "The macro breakdown, held still",
+            "text": "Protein: [your number] g (AI estimate)",
+            "say": "“…and there it is. Did you guess right?”"
+          },
+          {
+            "beat": "Payoff + CTA",
+            "time": "12–15s",
+            "see": "You, happy, phone in hand",
+            "text": "Free macro tracker on the App Store · code VYGOR10",
+            "say": "“The macro tracker is free on the App Store. Code VYGOR10 gets you 10% off Premium.”"
+          }
+        ],
+        "note": "The app shows an AI estimate. Say “about” or show “AI estimate” on screen, and adjust the portion if the photo read it slightly off."
+      }
+    }
+  ]
+} as const;
 
 /**
  * Non-negotiable. Placed before the segment playbooks on purpose: a creator who
