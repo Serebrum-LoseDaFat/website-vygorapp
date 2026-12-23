@@ -330,13 +330,8 @@ export const creatorVideoGuide = {
         "url": "https://youtu.be/U5crX0_iT1A",
         "title": "How to Set Your 2027 SMART Goal in Vygor AI (Step by Step)",
         "heading": "How to set your goal",
-        "note": "This 37-second video shows every tap, from opening the app to your first milestone. Watch it once before you record."
+        "note": "A SMART goal is Specific, Measurable, Achievable, Relevant and Time-bound. In Vygor you set a goal weight and a date, and the app turns it into a realistic plan with one small milestone a month."
       },
-      "path": {
-        "strong": "The path in one line:",
-        "rest": "Home → Goals & Progress → Goals tab → Set goal weight → current and goal weight → activity level → macro style → Continue → Save my Metabolic Baseline."
-      },
-      "ways": null,
       "ideasLead": "Pick the one that fits your channel and say it in your own words. Every idea keeps the same five beats.",
       "ideas": [
         {
@@ -428,41 +423,7 @@ export const creatorVideoGuide = {
         "url": "https://www.youtube.com/watch?v=inNE0tlL0KU",
         "title": "How to Log a Meal in Vygor AI: 4 Easy Ways (Step by Step)",
         "heading": "Four ways to log a meal",
-        "note": "This 45-second video shows all four ways to log a meal, and what you get back from each. Watch it once before you record."
-      },
-      "path": {
-        "strong": "Where it is:",
-        "rest": "Home → scroll to the Macro Tracker card. Pick the way that suits the meal."
-      },
-      "ways": {
-        "title": "Four ways to log a meal",
-        "rows": [
-          {
-            "way": "1. Photo (Scan with Camera or Upload)",
-            "when": "You can clearly see each ingredient",
-            "film": "Salmon bowl, salad, eggs and toast, fruit plate",
-            "tip": "Shoot from above in good light, whole plate in frame; check portions before saving"
-          },
-          {
-            "way": "2. Describe it (type or tap the mic)",
-            "when": "Ingredients are mixed, hidden or homemade",
-            "film": "Curry and rice, soup, smoothie, sandwich, restaurant meal",
-            "tip": "Say how much and how it was cooked, e.g. “1 cup chicken curry, ½ cup rice, 1 naan”"
-          },
-          {
-            "way": "3. Barcode",
-            "when": "Packaged food with a label",
-            "film": "Protein bar, yogurt cup, cereal, frozen meal",
-            "tip": "After the scan, set how much you ate, e.g. half the bag"
-          },
-          {
-            "way": "4. Recent & Favorites",
-            "when": "You’ve logged it before",
-            "film": "Your usual breakfast or coffee",
-            "tip": "Star a meal once, then log it every morning in one tap"
-          }
-        ],
-        "rule": "Quick rule: see what’s on the plate → Photo. Mixed or hidden → Describe it. In a package → Barcode. Logged it before → Recent / Favorites."
+        "note": "The free AI Macro Tracker shows the calories, protein, carbs and fat in any meal. Snap a photo, describe it, scan a barcode or pick a recent meal, and it does the counting for you."
       },
       "ideasLead": "Pick the one that fits your channel and say it in your own words. Every idea keeps the same five beats.",
       "ideas": [
