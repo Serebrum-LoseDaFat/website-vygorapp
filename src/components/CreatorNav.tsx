@@ -42,10 +42,12 @@ const SECTIONS = [
   { id: "what-you-get", label: "How it works", sub: false },
   { id: "product", label: "Product", sub: false },
   { id: "content-guide", label: "Content guide", sub: false },
-  // The Content guide's parts, shown indented under it with no number.
+  // The Content guide's parts: indented, unnumbered, and folded away until the
+  // Content guide row is opened (or the reader scrolls into one of them).
   { id: "best-practices", label: "Best practices", sub: true },
   { id: "segments", label: "Segments", sub: true },
-  { id: "video-guide", label: "Video guide", sub: true },
+  { id: "how-to", label: "How-to videos", sub: true },
+  { id: "video-ideas", label: "Video ideas", sub: true },
   { id: "compliance", label: "Compliance", sub: true },
   { id: "onboarding", label: "Onboarding", sub: false },
   { id: "contact", label: "Contact", sub: false },
@@ -119,6 +121,13 @@ export function CreatorNav() {
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   const activeLabel = SECTIONS.find((s) => s.id === active)?.label;
+
+  // Content guide group: closed by default; opens with its toggle, or by itself
+  // when the reader reaches the Content guide or one of its parts.
+  const [guideOpen, setGuideOpen] = useState(false);
+  useEffect(() => {
+    if (active === "content-guide" || SECTIONS.some((s) => s.sub && s.id === active)) setGuideOpen(true);
+  }, [active]);
 
   useEffect(() => {
     const visible = new Map<string, boolean>();
@@ -208,13 +217,17 @@ export function CreatorNav() {
             <ul className="mt-3">
               {SECTIONS.map((section, i) => {
                 const isActive = active === section.id;
+                if (section.sub && !guideOpen) return null;
                 return (
-                  <li key={section.id} className={section.sub ? "pl-5" : undefined}>
+                  <li
+                    key={section.id}
+                    className={section.sub ? "pl-5" : section.id === "content-guide" ? "flex items-center gap-1" : undefined}
+                  >
                     <a
                       href={`#${section.id}`}
                       aria-current={isActive ? "true" : undefined}
                       className={[
-                        "group flex min-h-11 items-center gap-3 rounded-2xl px-2.5",
+                        "group flex min-h-11 flex-1 items-center gap-3 rounded-2xl px-2.5",
                         "transition-colors duration-200",
                         isActive ? "bg-tint" : "hover:bg-mist",
                       ].join(" ")}
@@ -241,6 +254,26 @@ export function CreatorNav() {
                         </span>
                       ) : null}
                     </a>
+                    {section.id === "content-guide" ? (
+                      <button
+                        type="button"
+                        onClick={() => setGuideOpen((o) => !o)}
+                        aria-expanded={guideOpen}
+                        aria-label={guideOpen ? "Hide the Content guide parts" : "Show the Content guide parts"}
+                        className="inline-flex size-10 shrink-0 items-center justify-center rounded-full text-ink-3 transition-colors duration-200 hover:bg-mist hover:text-ink"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          className={["size-4 transition-transform duration-200", guideOpen ? "rotate-180" : ""].join(" ")}
+                        >
+                          <path d="M4 6l4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </button>
+                    ) : null}
                   </li>
                 );
               })}
@@ -316,14 +349,18 @@ export function CreatorNav() {
             <ul>
               {SECTIONS.map((section, i) => {
                 const isActive = active === section.id;
+                if (section.sub && !guideOpen) return null;
                 return (
-                  <li key={section.id} className={section.sub ? "pl-5" : undefined}>
+                  <li
+                    key={section.id}
+                    className={section.sub ? "pl-5" : section.id === "content-guide" ? "flex items-center gap-1" : undefined}
+                  >
                     <a
                       href={`#${section.id}`}
                       aria-current={isActive ? "true" : undefined}
                       onClick={() => setOpen(false)}
                       className={[
-                        "flex min-h-14 items-center gap-3.5 rounded-2xl px-2.5",
+                        "flex min-h-14 flex-1 items-center gap-3.5 rounded-2xl px-2.5",
                         "transition-colors duration-200",
                         isActive ? "bg-tint" : "hover:bg-mist",
                       ].join(" ")}
@@ -351,6 +388,26 @@ export function CreatorNav() {
                         <ArrowRight size={15} />
                       </span>
                     </a>
+                    {section.id === "content-guide" ? (
+                      <button
+                        type="button"
+                        onClick={() => setGuideOpen((o) => !o)}
+                        aria-expanded={guideOpen}
+                        aria-label={guideOpen ? "Hide the Content guide parts" : "Show the Content guide parts"}
+                        className="inline-flex size-10 shrink-0 items-center justify-center rounded-full text-ink-3 transition-colors duration-200 hover:bg-mist hover:text-ink"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          className={["size-4 transition-transform duration-200", guideOpen ? "rotate-180" : ""].join(" ")}
+                        >
+                          <path d="M4 6l4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </button>
+                    ) : null}
                   </li>
                 );
               })}
